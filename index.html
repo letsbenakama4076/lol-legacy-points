@@ -92,7 +92,7 @@
   .lp { font-family: var(--font-sans); color: var(--color-fg); }
   .lp h2 { font-size: var(--cds-font-size-heading); font-weight: 650; margin: 0 0 var(--cds-gap-xs); }
   .lp h3 { font-size: var(--cds-font-size-body); font-weight: 650; margin: 0 0 var(--cds-gap-xs); letter-spacing: -.005em; }
-  .lp .sub { font-size: var(--cds-font-size-caption); line-height: 1.55; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 92ch; }
+  .lp .sub { font-size: var(--cds-font-size-caption); line-height: 1.55; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
   .lp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--radius-card); padding: var(--cds-pad-lg); margin-bottom: var(--cds-gap-lg); box-shadow: var(--card-shadow); }
   .lp .row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-start; justify-content: space-between; margin-bottom: var(--cds-gap-sm); }
   .lp .row > div { flex: 1 1 auto; min-width: 0; }
@@ -129,7 +129,6 @@
   .lp .simform input:not([type=checkbox]) { font: inherit; font-size: var(--cds-font-size-body); padding: 8px 14px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); min-width: 200px; }
   .lp ol.lineups { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
   .lp ol.lineups li { font-size: var(--cds-font-size-body); margin: 0; padding: 12px 16px; border: 1px solid var(--color-border-line); border-radius: 12px; }
-  .lp ol.lineups li:first-child { background: var(--accent-soft); border-color: transparent; }
   .lp ol.lineups .m { color: var(--color-fg-muted); }
   .lp .group { counter-increment: sec; }
   .lp .group > h2.section-title { font-size: clamp(1.45rem, 3.2vw, 1.9rem); font-weight: 750; letter-spacing: -.025em; line-height: 1.15; margin: 0 0 var(--cds-gap-lg); padding: 0; border: none; display: flex; align-items: baseline; gap: 12px; }
@@ -146,7 +145,16 @@
   .lp .facts .k { font-size: .72rem; font-weight: 500; color: var(--color-fg-muted); }
   .lp .facts .v { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   .lp .callout { font-size: var(--cds-font-size-body); line-height: 1.6; margin: 0 0 var(--cds-gap-md); padding: 12px 16px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 4px 12px 12px 4px; }
-  .lp .callout + .callout { margin-top: -6px; }
+
+  .lp .callout:has(+ .callout) { margin-bottom: 0; padding-bottom: 6px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .lp .callout + .callout { margin-top: 0; padding-top: 6px; border-top-left-radius: 0; border-top-right-radius: 0; }
+  .lp details.more { border: none; padding: 0; margin: -6px 0 var(--cds-gap-md); }
+  .lp details.more summary { font-size: .78rem; font-weight: 600; color: var(--accent); list-style: none; display: inline-flex; align-items: center; gap: 5px; }
+  .lp details.more summary::-webkit-details-marker { display: none; }
+  .lp details.more summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+  .lp details.more[open] summary::before { transform: rotate(45deg); }
+  .lp details.more p { font-size: var(--cds-font-size-caption); line-height: 1.6; color: var(--color-fg-muted); max-width: none; margin: 8px 0 0; padding: 10px 14px; background: var(--page-bg); border-radius: 10px; }
+  .lp h3.minor { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 8px; }
   .lp .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
   .lp .toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--color-fg); }
   .lp .toggle:has(input:disabled) { opacity: .4; }
@@ -177,7 +185,7 @@
 </header>
 <nav class="toc" aria-label="Sections"><div class="in">
   <a href="#best-group">The best ever</a>
-  <a href="#flavors-group">Flavors of greatness</a>
+  <a href="#flavors-group">Other forms of greatness</a>
   <a href="#whatifs-group">What ifs</a>
   <a href="#goatruns-group">Greatest achievements</a>
   <a href="#teams-card">Greatest teams</a>
@@ -217,8 +225,9 @@
     </div>
     <div class="gsub" id="roles-card">
     <h3 class="gh">The top 10 players in each role</h3>
-    <p class="sub">All-time legacy points by primary role, split by source with the same colors as above. A player's role is the one they held most often on teams that earned points (Xiaohu is counted as mid).</p>
-    <p class="callout"><b>Mid (Faker), Support (Keria), and Jungle (Canyon) have clear GOATs.</b> In Top, Zeus and Bin are neck-and-neck. In Bot, Ruler holds a small lead over Gumayusi and Viper. The LCK takes the top spot across all five roles.</p>
+    <p class="sub">The top 10 players in each role, by all-time legacy points.</p>
+    <details class="more"><summary>Details</summary><p>All-time legacy points by primary role, split by source with the same colors as above. A player's role is the one they held most often on teams that earned points (Xiaohu is counted as mid).</p></details>
+    <p class="callout"><b>Mid, Support, and Jungle have clear GOATs</b> (Faker, Keria, and Canyon, respectively). In Top, Zeus and Bin are neck-and-neck. In Bot, Ruler holds a small lead over Gumayusi and Viper. The LCK takes the top spot across all five roles.</p>
     <div class="cfilters" data-f="roles"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
     <div class="roles">
       <div><h3>Top</h3><div class="chartbox dash-skeleton" data-draw="role-Top"></div></div>
@@ -230,8 +239,9 @@
     </div>
     <div class="gsub" id="goats-card">
     <h3 class="gh">Regional GOATs</h3>
-    <p class="sub">The top 5 in each league, counting only what each player earned while playing in that league (so Ruler's LPL years count for the LPL, his LCK years for the LCK). Same colors as above.</p>
-    <p class="callout"><b>The LCK (Faker), LPL (Knight), and LEC (Caps) have clear regional GOATs.</b> The LCS is much closer, with Impact only overtaking Doublelift in 2025.</p>
+    <p class="sub">The top 5 in each league, counting only what each player earned there.</p>
+    <details class="more"><summary>Details</summary><p>The top 5 in each league, counting only what each player earned while playing in that league (so Ruler's LPL years count for the LPL, his LCK years for the LCK). Same colors as above.</p></details>
+    <p class="callout"><b>The LCK, LPL, and LEC have clear regional GOATs</b> (Faker, Knight, and Caps, respectively). The LCS is much closer, with Impact only overtaking Doublelift in 2025.</p>
     <div class="cfilters" data-f="goats"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select></div>
     <div class="split2">
       <div><h3>LCK</h3><div class="chartbox dash-skeleton" data-draw="goat-LCK" style="min-height: 146px"></div></div>
@@ -248,11 +258,15 @@
     <div class="chartbox dash-skeleton" data-draw="chart5" style="min-height: 506px"></div>
     </div>
     <div class="gsub" id="never-card">
-    <h3 class="gh">The best to never win Worlds, before Worlds 2026</h3>
-    <p class="sub">The highest-scoring players without a Worlds title, as things stood just before Worlds 2026: every 2026 Worlds result is left out, and anyone who had won Worlds before 2026 is excluded. Players marked "won 2026" have since left the list by winning Worlds 2026 with BLG. Top 20, same colors as above.</p>
-    <p class="callout"><b>Chovy and Caps top the list</b>. Knight was just behind them until BLG's 2026 title, which catapulted him into the number 2 all-time spot.</p>
+    <h3 class="gh">The best to never win Worlds</h3>
+    <p class="sub">The 10 highest-scoring players without a Worlds title, now and just before Worlds 2026.</p>
+    <details class="more"><summary>Details</summary><p>"Now" counts every result through 2026 and leaves out anyone who has won Worlds. "Before Worlds 2026" leaves out every 2026 Worlds result and anyone who had won Worlds before 2026; the greyed-out players won Worlds 2026 with BLG and have since left the list. Same colors as above.</p></details>
+    <p class="callout"><b>Chovy and Caps top the list</b>, as they did before Worlds 2026. Knight was just behind them until BLG's 2026 title, which catapulted him into the number 2 all-time spot.</p>
     <div class="cfilters" data-f="never"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
-    <div class="chartbox dash-skeleton" data-draw="chartnever" style="min-height: 506px"></div>
+    <h3 class="minor">Now</h3>
+    <div class="chartbox dash-skeleton" data-draw="chartnever" style="min-height: 266px"></div>
+    <h3 class="minor" style="margin-top: 24px">Before Worlds 2026</h3>
+    <div class="chartbox dash-skeleton" data-draw="chartnever26" style="min-height: 266px"></div>
     </div>
     <div class="gsub" id="detail-card">
     <h3 class="gh">Player lookup</h3>
@@ -279,17 +293,19 @@
   </section>
 
   <section class="card group" id="flavors-group">
-    <h2 class="section-title">Different flavors of greatness</h2>
+    <h2 class="section-title">Other forms of greatness</h2>
     <div class="gsub" id="dom-card">
     <h3 class="gh">Domestic dominance</h3>
     <p class="sub" data-draw="sub-dom"></p>
+    <details class="more"><summary>Details</summary><p>Points from domestic titles, season MVPs and All-Pro teams, before the region-strength multiplier: every league counts in full here. International results are left out.</p></details>
     <p class="callout"><b>Caps, Chovy, and Knight run their regions</b>, while the LCS observes relative parity.</p>
     <div class="cfilters" data-f="dom"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
     <div class="chartbox dash-skeleton" data-draw="chartdom" style="min-height: 506px"></div>
     </div>
     <div class="gsub" id="indiv-card">
     <h3 class="gh">Individual awards vs team achievements</h3>
-    <p class="sub">Across: points from team results (Worlds, MSI and First Stand finishes, domestic titles, award credit, and the All-Pro stand-ins for title winners and runners-up). Up: points from individual awards (Worlds, MSI and First Stand MVPs, season MVPs and All-Pro picks). Only players who scored in 2020 or later, when All-Pro teams are counted. The dashed line is the typical split across the players shown (a least-squares line through zero): above it, a player earned more individual recognition than usual for their team results; below it, less. Season MVPs count from 2019 and All-Pro from 2020, so earlier careers sit low by design.</p>
+    <p class="sub">Points from team results (across) against points from individual awards (up), for players who scored in 2020 or later. Above the dashed line: more individual recognition than usual for their team results.</p>
+    <details class="more"><summary>Details</summary><p>Across: points from team results (Worlds, MSI and First Stand finishes, domestic titles, award credit, and the All-Pro stand-ins for title winners and runners-up). Up: points from individual awards (Worlds, MSI and First Stand MVPs, season MVPs and All-Pro picks). Only players who scored in 2020 or later, when All-Pro teams are counted. The dashed line is the typical split across the players shown (a least-squares line through zero): above it, a player earned more individual recognition than usual for their team results; below it, less. Season MVPs count from 2019 and All-Pro from 2020, so earlier careers sit low by design.</p></details>
     <p class="callout"><b>Above the line, we find players whose personal accolades have outpaced their team achievements,</b> and who many feel <i>should</i> have won more by now (in particular, Chovy and Knight).</p>
     <p class="callout"><b>Below the line, we find players whose teams succeeded despite their relative lack of individual recognition.</b> Whether these players were carried by their teammates, were underrated by award voters, or simply had plot armor, is for you to decide.</p>
     <div class="cfilters" data-f="indiv"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
@@ -297,7 +313,8 @@
     </div>
     <div class="gsub" id="elim-card">
     <h3 class="gh">Bright lights merchants: Winning when it matters, and <i>losing</i> when it doesn't</h3>
-    <p class="sub">How players do in the clutch games of Worlds knockout series (quarterfinals, semifinals and finals, 2013–2026), compared with how they do everywhere else. Clutch games are weighted by how much is riding on them: Game 3 do-or-die (down 0–2) and Game 4 close-out (up 2–1) count once, and Game 4 do-or-die (down 1–2) and Game 5 count twice. The blue dot is the player's win rate across those games with that weighting. The grey dot is their win rate in all their other games at Worlds, MSI and First Stand. The number on the right is the difference. Players with at least 6 games 4 and 5. These are small samples, so one series can move a player by 20 points. Hover or tap a row for the records.</p>
+    <p class="sub">Win rate in the clutch games of Worlds knockout series (blue) against every other international game (grey), for players with at least 6 games 4 and 5.</p>
+    <details class="more"><summary>Details</summary><p>How players do in the clutch games of Worlds knockout series (quarterfinals, semifinals and finals, 2013–2026), compared with how they do everywhere else. Clutch games are weighted by how much is riding on them: Game 3 do-or-die (down 0–2) and Game 4 close-out (up 2–1) count once, and Game 4 do-or-die (down 1–2) and Game 5 count twice. The blue dot is the player's win rate across those games with that weighting. The grey dot is their win rate in all their other games at Worlds, MSI and First Stand. The number on the right is the difference. Players with at least 6 games 4 and 5. These are small samples, so one series can move a player by 20 points. Hover or tap a row for the records.</p></details>
     <p class="callout"><b>Bang, Wolf, Bengi, JieJie, and Zeka</b> are the ultimate bright lights merchants. When the going gets tough, their winrate <i>climbs</i> by 10-16 percentage points, like a Yasuo hitting his 10-death powerspike. When the stakes are low, they (comparatively) seem to phone it in.</p>
     <p class="callout">On the other end, Bdd, Ming, PraY, Xiaohu, and Ruler have the largest drop off in the clutch.</p>
     <div class="cfilters" data-f="g45"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
@@ -306,7 +323,8 @@
     </div>
     <div class="gsub" id="westwins-card">
     <h3 class="gh">The most game wins against the East (will the West win?)</h3>
-    <p class="sub">Western (LEC and LCS) players only: every game won against an LCK or LPL team at Worlds, MSI and First Stand, 2013–2026 (play-ins included), split by opponent league. Top 20; hover or tap a bar for the full record. A player's league is their home league over their career.</p>
+    <p class="sub">Western players' game wins against LCK and LPL teams at Worlds, MSI and First Stand, 2013–2026.</p>
+    <details class="more"><summary>Details</summary><p>Western (LEC and LCS) players only: every game won against an LCK or LPL team at Worlds, MSI and First Stand, 2013–2026 (play-ins included), split by opponent league. Top 20; hover or tap a bar for the full record. A player's league is their home league over their career.</p></details>
     <p class="callout">Maybe the only thing that really matters for a Western player is taking games off of the East, and <b>Caps has done it more than anyone else, by a lot.</b></p>
     <div class="cfilters" data-f="westwins"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="League"><option value="">LEC and LCS</option><option>LEC</option><option>LCS</option></select></div>
     <ul class="legend" data-draw="westwins-legend"></ul>
@@ -318,25 +336,29 @@
     <h2 class="section-title">What ifs</h2>
     <div class="gsub" id="noworlds-card">
     <h3 class="gh">Hypothetical: What if Worlds didn't exist?</h3>
-    <p class="sub">Every Worlds result is removed: wins, runner-ups, semifinals, quarterfinals and Finals MVPs. MSI, First Stand, domestic titles, MVPs and All-Pro teams stay as they happened, and so does region strength. Top 20 by what's left. Grey dot: actual score. Blue dot: hypothetical score.</p>
+    <p class="sub">Every Worlds result removed; everything else kept. Grey dot: actual score. Blue dot: without Worlds.</p>
+    <details class="more"><summary>Details</summary><p>Every Worlds result is removed: wins, runner-ups, semifinals, quarterfinals and Finals MVPs. MSI, First Stand, domestic titles, MVPs and All-Pro teams stay as they happened, and so does region strength. Top 20 by what's left. Grey dot: actual score. Blue dot: hypothetical score.</p></details>
     <p class="callout"><b>People often say that Chovy is the best player in the world, outside of Worlds... and they're right.</b> Without Worlds, Chovy becomes the GOAT at 4.24 points, ahead of Faker at 4.06. Caps jumps from 10th to 3rd, and Peanut, Xiaohu and Ming all crack the top 10.</p>
     <div class="chartbox dash-skeleton" data-draw="chartnoworlds" style="min-height: 506px"></div>
     </div>
     <div class="gsub" id="g2-card">
     <h3 class="gh">Hypothetical: What if G2 won Worlds 2019?</h3>
-    <p class="sub">FunPlus Phoenix actually swept G2 3–0 in the 2019 final. Here the finalists swap places: G2 wins and FPX gets runner-up for a 3-game final. Tian's Finals MVP is dropped, since there's no knowing who on G2 would have won it. Everything else stays as it happened, including region strength. Only these ten players change. Grey dot: actual score. Blue dot: what-if score. Ranks are all time.</p>
+    <p class="sub">FunPlus Phoenix swept G2 3–0 in the 2019 final. Here the result is flipped. Grey dot: actual score. Blue dot: what-if score.</p>
+    <details class="more"><summary>Details</summary><p>FunPlus Phoenix actually swept G2 3–0 in the 2019 final. Here the finalists swap places: G2 wins and FPX gets runner-up for a 3-game final. Tian's Finals MVP is dropped, since there's no knowing who on G2 would have won it. Everything else stays as it happened, including region strength. Only these ten players change. Grey dot: actual score. Blue dot: what-if score. Ranks are all time.</p></details>
     <p class="callout"><b>Caps would jump from 10th to 6th all time, passing Chovy.</b> Perkz would climb from 22nd to 15th and Mikyx from 31st to 21st. On the FPX side, Tian would fall from 43rd to 97th.</p>
     <div class="chartbox dash-skeleton" data-draw="chartg2" style="min-height: 286px"></div>
     </div>
     <div class="gsub" id="gen-card">
     <h3 class="gh">Hypothetical: What if Gen.G won Worlds 2026?</h3>
-    <p class="sub">Bilibili Gaming actually beat Gen.G 3–1 in the 2026 final. Here the finalists swap places: Gen.G wins and BLG gets runner-up for a 4-game final. Knight's Finals MVP is dropped, since there's no knowing who on Gen.G would have won it. Everything else stays as it happened, including region strength. Only these ten players change. Grey dot: actual score. Blue dot: what-if score. Ranks are all time.</p>
+    <p class="sub">Bilibili Gaming beat Gen.G 3–1 in the 2026 final. Here the result is flipped. Grey dot: actual score. Blue dot: what-if score.</p>
+    <details class="more"><summary>Details</summary><p>Bilibili Gaming actually beat Gen.G 3–1 in the 2026 final. Here the finalists swap places: Gen.G wins and BLG gets runner-up for a 4-game final. Knight's Finals MVP is dropped, since there's no knowing who on Gen.G would have won it. Everything else stays as it happened, including region strength. Only these ten players change. Grey dot: actual score. Blue dot: what-if score. Ranks are all time.</p></details>
     <p class="callout"><b>Canyon would jump from 3rd to 2nd all time, and Knight would fall from 2nd to 7th.</b> Ruler would climb from 5th to 3rd, Chovy from 6th to 4th (passing Keria), and Kiin from 26th to 18th.</p>
     <div class="chartbox dash-skeleton" data-draw="chartgen" style="min-height: 286px"></div>
     </div>
     <div class="gsub" id="whatif-card">
     <h3 class="gh">Hypothetical: What if Faker lost every Worlds final?</h3>
-    <p class="sub">Faker won six Worlds finals (2013, 2015, 2016, 2023, 2024, 2025). Here the finalists swap places in each: his team gets runner-up (scored by the series length, which stays the same) and the opponent wins. Everything else, including quarterfinals and semifinals, stays as it happened. Those years' Finals MVPs are dropped, since there's no knowing who would have won them. Grey dot: actual score. Blue dot: what-if score.</p>
+    <p class="sub">Faker's six Worlds final wins turned into losses. Grey dot: actual score. Blue dot: what-if score.</p>
+    <details class="more"><summary>Details</summary><p>Faker won six Worlds finals (2013, 2015, 2016, 2023, 2024, 2025). Here the finalists swap places in each: his team gets runner-up (scored by the series length, which stays the same) and the opponent wins. Everything else, including quarterfinals and semifinals, stays as it happened. Those years' Finals MVPs are dropped, since there's no knowing who would have won them. Grey dot: actual score. Blue dot: what-if score.</p></details>
     <div class="facts" data-draw="whatif-facts"></div>
     <p class="callout">Amusingly, in this alternate universe, <b>Faker still takes the number 1 spot</b> at 7.53 points, ahead of Knight, who would sit second at 6.50 with a win in 2024.</p>
     <p class="callout">An analogy: Michael Jordan is considered by many to be the GOAT of men's basketball, and famously won 6 NBA championships over the course of his career. This would be like taking away all 6 of Jordan's rings... and him <i>still</i> being the GOAT.</p>
@@ -344,7 +366,8 @@
     </div>
     <div class="gsub" id="sim-card">
     <h3 class="gh">2027 Simulation: What if my favorite player wins...?</h3>
-    <p class="sub">Pick a player and what they win in 2027, scored with the same rules as everything else. Every other player who played in 2026 also earns points in 2027: their career share of the points available to them (career points ÷ the most they could have earned in the years they played), applied to what's left in 2027 once your player's titles and MVPs are taken out of the pool. 2027 region weights are assumed to match 2026's, and leagues keep 2026's number of titles, MVPs and All-Pro teams. Teammates aren't linked, so your player's teammates are projected like everyone else.</p>
+    <p class="sub">Pick a player and what they win in 2027. Everyone else who played in 2026 is projected from their career rate.</p>
+    <details class="more"><summary>Details</summary><p>Pick a player and what they win in 2027, scored with the same rules as everything else. Every other player who played in 2026 also earns points in 2027: their career share of the points available to them (career points ÷ the most they could have earned in the years they played), applied to what's left in 2027 once your player's titles and MVPs are taken out of the pool. 2027 region weights are assumed to match 2026's, and leagues keep 2026's number of titles, MVPs and All-Pro teams. Teammates aren't linked, so your player's teammates are projected like everyone else.</p></details>
     <div class="cfilters simform">
       <label class="toggle">Your favorite player <input id="sim-who" data-sim="who" list="sim-list" value="Chovy" aria-label="Your favorite player" autocomplete="off"></label>
       <datalist id="sim-list" data-draw="sim-list"></datalist>
@@ -383,14 +406,16 @@
     </div>
     <div class="gsub" id="runs-card">
     <h3 class="gh">Godslayers: The hardest Worlds title runs, measured by greatness overcome</h3>
-    <p class="sub">Every Worlds champion, scored by the average strength of the opponents they beat. A lineup's strength is the sum of its five players' career legacy points per year played. Careers are counted in full, including years after that Worlds, so this measures how great the opponents turned out to be; early titles score low partly because those careers had fewer awards to earn. Teams from outside the four major leagues count as 0. Every opponent each champion defeated in the main event, groups or Swiss included (play-ins left out), weighted by the number of games won against them: the score is the average strength of the lineups they beat. Beating a team 3–1 in a series counts three times; a single group-stage win counts once. Games won inside a series the champion lost don't count (only one case: BLG's 1–2 Swiss loss to TES in 2026). Each segment is one opponent's share of that average. Because it's an average, longer or shorter formats don't inflate the score. Hover or tap a segment for the games won and the lineup.</p>
+    <p class="sub">Each champion, scored by the average greatness of the opponents it beat at Worlds (their career legacy points per year).</p>
+    <details class="more"><summary>Details</summary><p>Every Worlds champion, scored by the average strength of the opponents they beat. A lineup's strength is the sum of its five players' career legacy points per year played. Careers are counted in full, including years after that Worlds, so this measures how great the opponents turned out to be; early titles score low partly because those careers had fewer awards to earn. Teams from outside the four major leagues count as 0. Every opponent each champion defeated in the main event, groups or Swiss included (play-ins left out), weighted by the number of games won against them: the score is the average strength of the lineups they beat. Beating a team 3–1 in a series counts three times; a single group-stage win counts once. Games won inside a series the champion lost don't count (only one case: BLG's 1–2 Swiss loss to TES in 2026). Each segment is one opponent's share of that average. Because it's an average, longer or shorter formats don't inflate the score. Hover or tap a segment for the games won and the lineup.</p></details>
     <p class="callout"><b>BLG's 2026 title had the toughest opposition on average</b> (1.98 per game), ahead of T1 in 2024 (1.79) and DRX in 2022 (1.67).</p>
     <ul class="legend" data-draw="runsall-legend"></ul>
     <div class="chartbox dash-skeleton" data-draw="chartrunsall" style="min-height: 390px"></div>
     </div>
     <div class="gsub" id="unlikely-card">
     <h3 class="gh">Defiers of the odds: The most unlikely Worlds title runs, measured by betting odds (2018 onwards)</h3>
-    <p class="sub">Every Worlds champion from 2018 to 2026, ranked by how unlikely it was to win its three knockout series (quarterfinal, semifinal and final). Each series' chance comes from pre-match betting odds with the bookmaker's margin removed. The run's chance is the three multiplied together; groups, Swiss and play-ins aren't counted. Hover or tap a bar for each series.</p>
+    <p class="sub">How unlikely each champion's three knockout series wins were, from pre-match betting odds.</p>
+    <details class="more"><summary>Details</summary><p>Every Worlds champion from 2018 to 2026, ranked by how unlikely it was to win its three knockout series (quarterfinal, semifinal and final). Each series' chance comes from pre-match betting odds with the bookmaker's margin removed. The run's chance is the three multiplied together; groups, Swiss and play-ins aren't counted. Hover or tap a bar for each series.</p></details>
     <p class="callout"><b>DRX's 2022 run stands alone</b>: about a 1-in-83 shot, beating EDG, Gen.G and T1 as the heavy underdog each time. EDG in 2021 and T1 in 2024 are next, at about 1 in 12. DAMWON's 2020 title was the most expected, at about 1 in 3.</p>
     <div class="chartbox dash-skeleton" data-draw="chartunlikely" style="min-height: 278px"></div>
     </div>
@@ -400,16 +425,19 @@
     <h2 class="section-title">The greatest teams of all time</h2>
 
     <h3 id="lineups-card">The most stacked lineups ever assembled</h3>
-    <p class="sub">The most greatness ever gathered on one roster: the five players who played the most for a team in a year, ranked by the five players' average career legacy points per year played. The same five across several years are shown once, and each organization appears at most once in any five-year span (its strongest lineup). Only rosters that earned at least one point are included.</p>
+    <p class="sub">Rosters ranked by their five players' average career legacy points per year.</p>
+    <details class="more"><summary>Details</summary><p>The most greatness ever gathered on one roster: the five players who played the most for a team in a year, ranked by the five players' average career legacy points per year played. The same five across several years are shown once, and each organization appears at most once in any five-year span (its strongest lineup). Only rosters that earned at least one point are included.</p></details>
     <p class="callout">As many might expect, the legendary ZOFGK roster is the greatest of all time. They are followed by the core of the previous T1 dynasty, and then 3 rosters from the 2026 season: BLG, GEN, and HLE.</p>
     <ol class="lineups" data-draw="listlineups"></ol>
 
     <h3 id="armies-card" class="subhead">Which organizations carried their region internationally?</h3>
-    <p class="sub">Each league's international results (Worlds, MSI and First Stand finishes, counted once per team; individual MVPs left out), 2013–2026, and each organization's share of that total. Renamed organizations are combined under their current name (for example, Samsung as Gen.G and DAMWON as Dplus KIA). Hover or tap a bar for the full name. Top 8 per league, on one scale across all four.</p>
+    <p class="sub">Each organization's share of its league's international results, 2013–2026. Top 8 per league.</p>
+    <details class="more"><summary>Details</summary><p>Each league's international results (Worlds, MSI and First Stand finishes, counted once per team; individual MVPs left out), 2013–2026, and each organization's share of that total. Renamed organizations are combined under their current name (for example, Samsung as Gen.G and DAMWON as Dplus KIA). Hover or tap a bar for the full name. Top 8 per league, on one scale across all four.</p></details>
     <div class="split2" data-draw="armies"></div>
 
     <h3 id="orgs-card" class="subhead">The greatest organizations of all time</h3>
-    <p class="sub">Team results only, each counted once per team: Worlds, MSI and First Stand finishes and domestic titles (after the region-strength multiplier). Individual awards, award credit and All-Pro stand-ins are left out. Renamed organizations are combined as in the section above. Top 20.</p>
+    <p class="sub">Organizations ranked by team results: international finishes and domestic titles. Top 20.</p>
+    <details class="more"><summary>Details</summary><p>Team results only, each counted once per team: Worlds, MSI and First Stand finishes and domestic titles (after the region-strength multiplier). Individual awards, award credit and All-Pro stand-ins are left out. Renamed organizations are combined as in the section above. Top 20.</p></details>
     <div class="chartbox dash-skeleton" data-draw="chartorgs" style="min-height: 506px"></div>
   </section>
 
@@ -450,7 +478,8 @@
     </div>
 
     <h3 id="weights-card" class="subhead">Region strength by year</h3>
-    <p class="sub">The weight each league's domestic titles, MVPs and All-Pro picks get that year. The multiplier is √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league given the two end-of-year Elo ratings. 1.00 is the top-rated league. The international multiplier is the underdog refund applied to that year's international results (finishes and MVPs), set by the league's domestic multiplier the year before: 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. See the methodology below for how the ratings are built.</p>
+    <p class="sub">How much each league's domestic and international results counted each year.</p>
+    <details class="more"><summary>Details</summary><p>The weight each league's domestic titles, MVPs and All-Pro picks get that year. The multiplier is √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league given the two end-of-year Elo ratings. 1.00 is the top-rated league. The international multiplier is the underdog refund applied to that year's international results (finishes and MVPs), set by the league's domestic multiplier the year before: 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. See the methodology below for how the ratings are built.</p></details>
     <div class="tablewrap">
       <table class="strength" aria-label="Region strength weights by year">
         <thead>

@@ -192,6 +192,7 @@ LP.stacked = (el, d, sortFn, label, n, opts) => {
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
   rows.forEach((r, i) => {
     const g = svg.append('g');
+    if (r.dim) g.style('filter', 'grayscale(1)').style('opacity', 0.4);
     g.append('text').attr('class', 'name').attr('x', labelW - 8).attr('y', y(i) + rowH / 2).attr('dy', '0.35em')
       .attr('text-anchor', 'end').text(r.Player);
     let acc = 0;
@@ -233,10 +234,20 @@ LP.LEAGUES.forEach((lg) => {
       `Stacked bars of the top 5 ${lg} players by legacy points earned in the ${lg}`, 5);
   });
 });
-// The best to never do it: totals just before Worlds 2026 (every 2026 Worlds result left out) for players with no
-// Worlds title before 2026. Players who then won Worlds 2026 are marked.
-LP.FDRAWS.never = ['chartnever'];
+// The best to never do it: the top 10 without a Worlds title now, and as things stood just before Worlds 2026
+// (every 2026 Worlds result left out). Players who then won Worlds 2026 are greyed out in the second chart.
+LP.FDRAWS.never = ['chartnever', 'chartnever26'];
 LP.draw('chartnever', 'never', (el) => {
+  const det = dash.data('detail'), br = dash.data('breakdown');
+  let d = det.status !== 'ok' ? det : br;
+  if (det.status === 'ok' && br.status === 'ok') {
+    const won = new Set(det.data.filter((r) => r.Category === 'Worlds win').map((r) => r.Player));
+    d = { status: 'ok', data: br.data.filter((r) => !won.has(r.Player)) };
+  }
+  LP.stacked(el, d, (a, b) => +b.Total - +a.Total || a.Player.localeCompare(b.Player),
+    'Stacked bars of the 10 highest-scoring players without a Worlds title', 10);
+});
+LP.draw('chartnever26', 'never', (el) => {
   const det = dash.data('detail'), br = dash.data('breakdown');
   let d = det.status !== 'ok' ? det : br;
   if (det.status === 'ok' && br.status === 'ok') {
@@ -244,11 +255,11 @@ LP.draw('chartnever', 'never', (el) => {
     const won26 = new Set(det.data.filter((r) => r.Category === 'Worlds win' && +r.Year === 2026).map((r) => r.Player));
     const rows = LP.window(det.data.filter((r) => !(+r.Year === 2026 && /^Worlds/.test(r.Category))), br.data, 2013, 2026)
       .filter((r) => !before.has(r.Player))
-      .map((r) => Object.assign(r, { Player: won26.has(r.Player) ? `${r.Player} (won 2026)` : r.Player }));
+      .map((r) => Object.assign(r, won26.has(r.Player) ? { Player: `${r.Player} (won 2026)`, dim: true } : {}));
     d = { status: 'ok', data: rows };
   }
   LP.stacked(el, d, (a, b) => +b.Total - +a.Total || a.Player.localeCompare(b.Player),
-    'Stacked bars of the 20 highest-scoring players without a Worlds title before Worlds 2026', 20);
+    'Stacked bars of the 10 highest-scoring players without a Worlds title just before Worlds 2026', 10);
 });
 // Best single years: every player-year's points, split by source. Labels read "Player (Year)".
 LP.FDRAWS.bestyear = ['chartbestyear'];
@@ -277,7 +288,7 @@ LP.domOnly = (rows) => rows.map((r) => {
   return a;
 }).filter((a) => a.Total > 0);
 LP.draw('sub-dom', 'dom', (el) => {
-  el.textContent = `Top 20 ${LP.roleLabel()} by points from domestic titles, season MVPs and All-Pro teams, before the region-strength multiplier: every league counts in full here. International results are left out.`;
+  el.textContent = `Top 20 ${LP.roleLabel()} by domestic titles, season MVPs and All-Pro teams, with every league counted in full.`;
 });
 LP.draw('chartdom', 'dom', (el) => {
   const det = dash.data('detail'), br = dash.data('breakdown');
@@ -1152,22 +1163,20 @@ dash.draw('detail', (tb) => {
     });
 });
 
-// Highlight the section in view in the sticky navigation.
+// Highlight the section in view in the sticky navigation: the last section whose top has passed just under the bar.
 (() => {
-  const links = new Map(Array.from(document.querySelectorAll('nav.toc a')).map((a) => [a.getAttribute('href').slice(1), a]));
-  if (!('IntersectionObserver' in window) || !links.size) return;
-  const seen = new Map();
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
-    let best = null, bestR = 0;
-    seen.forEach((r, id) => { if (r > bestR) { best = id; bestR = r; } });
-    links.forEach((a, id) => {
-      const on = id === best;
-      a.classList.toggle('on', on);
-      if (on && a.scrollIntoView && a.parentElement.scrollWidth > a.parentElement.clientWidth) {
-        a.parentElement.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
-      }
-    });
-  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-  links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  const links = Array.from(document.querySelectorAll('nav.toc a'));
+  const secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  let cur = -1;
+  const update = () => {
+    let k = -1;
+    secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= 90) k = i; });
+    if (k === cur) return;
+    cur = k;
+    links.forEach((a, i) => a.classList.toggle('on', i === k));
+    const a = links[k], bar = a && a.parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 })();
