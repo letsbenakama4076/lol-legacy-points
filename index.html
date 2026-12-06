@@ -266,6 +266,41 @@
     <div class="cfilters" data-f="never"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
     <div class="chartbox dash-skeleton" data-draw="chartnever" style="min-height: 266px"></div>
     </div>
+    <div class="gsub" id="table-card">
+    <h3 class="gh">Points by source</h3>
+    <p class="sub">Top 30 all time, with how many times each was earned underneath. # is the rank within the filters.</p>
+    <div class="cfilters" data-f="table"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
+    <div class="tablewrap">
+      <table class="sources" aria-label="Points by source for the top 30 players">
+        <thead>
+          <tr class="grp"><th colspan="4"></th><th colspan="5">Worlds</th><th colspan="3">MSI</th><th colspan="3">First Stand</th><th colspan="5">Domestic</th></tr>
+          <tr>
+            <th>#</th>
+            <th class="l">Player</th>
+            <th class="l">Region</th>
+            <th>Total</th>
+            <th>Win</th>
+            <th>Final</th>
+            <th>Semi</th>
+            <th>QF</th>
+            <th>FMVP</th>
+            <th>Win</th>
+            <th>Final</th>
+            <th>MVP</th>
+            <th>Win</th>
+            <th>Final</th>
+            <th>MVP</th>
+            <th>Titles</th>
+            <th>Award credit</th>
+            <th>Season MVP</th>
+            <th>1st team</th>
+            <th>2nd team</th>
+          </tr>
+        </thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+    </div>
     <div class="gsub" id="detail-card">
     <h3 class="gh">Player lookup</h3>
     <p class="sub">Every player who scored. Type a name, such as Uzi.</p>
@@ -441,41 +476,7 @@
 
   <section class="card group" id="appendix">
     <h2 class="section-title">Appendix</h2>
-    <h3 id="table-card">Points by source</h3>
-    <p class="sub">Top 30 all time, with how many times each was earned underneath. # is the rank within the filters.</p>
-    <div class="cfilters" data-f="table"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
-    <div class="tablewrap">
-      <table class="sources" aria-label="Points by source for the top 30 players">
-        <thead>
-          <tr class="grp"><th colspan="4"></th><th colspan="5">Worlds</th><th colspan="3">MSI</th><th colspan="3">First Stand</th><th colspan="5">Domestic</th></tr>
-          <tr>
-            <th>#</th>
-            <th class="l">Player</th>
-            <th class="l">Region</th>
-            <th>Total</th>
-            <th>Win</th>
-            <th>Final</th>
-            <th>Semi</th>
-            <th>QF</th>
-            <th>FMVP</th>
-            <th>Win</th>
-            <th>Final</th>
-            <th>MVP</th>
-            <th>Win</th>
-            <th>Final</th>
-            <th>MVP</th>
-            <th>Titles</th>
-            <th>Award credit</th>
-            <th>Season MVP</th>
-            <th>1st team</th>
-            <th>2nd team</th>
-          </tr>
-        </thead>
-        <tbody data-draw="table"></tbody>
-      </table>
-    </div>
-
-    <h3 id="weights-card" class="subhead">Region strength by year</h3>
+    <h3 id="weights-card">Region strength by year</h3>
     <p class="sub">How much each league's domestic and international results counted each year.</p>
     <details class="more"><summary>Details</summary><p>The weight each league's domestic titles, MVPs and All-Pro picks get that year. The multiplier is √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league given the two end-of-year Elo ratings. 1.00 is the top-rated league. The international multiplier is the underdog refund applied to that year's international results (finishes and MVPs), set by the league's domestic multiplier the year before: 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. See the methodology below for how the ratings are built.</p></details>
     <div class="tablewrap">
