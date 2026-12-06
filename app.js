@@ -234,9 +234,8 @@ LP.LEAGUES.forEach((lg) => {
       `Stacked bars of the top 5 ${lg} players by legacy points earned in the ${lg}`, 5);
   });
 });
-// The best to never do it: the top 10 without a Worlds title now, and as things stood just before Worlds 2026
-// (every 2026 Worlds result left out). Players who then won Worlds 2026 are greyed out in the second chart.
-LP.FDRAWS.never = ['chartnever', 'chartnever26'];
+// The best to never do it: the top 10 players without a Worlds title.
+LP.FDRAWS.never = ['chartnever'];
 LP.draw('chartnever', 'never', (el) => {
   const det = dash.data('detail'), br = dash.data('breakdown');
   let d = det.status !== 'ok' ? det : br;
@@ -246,20 +245,6 @@ LP.draw('chartnever', 'never', (el) => {
   }
   LP.stacked(el, d, (a, b) => +b.Total - +a.Total || a.Player.localeCompare(b.Player),
     'Stacked bars of the 10 highest-scoring players without a Worlds title', 10);
-});
-LP.draw('chartnever26', 'never', (el) => {
-  const det = dash.data('detail'), br = dash.data('breakdown');
-  let d = det.status !== 'ok' ? det : br;
-  if (det.status === 'ok' && br.status === 'ok') {
-    const before = new Set(det.data.filter((r) => r.Category === 'Worlds win' && +r.Year < 2026).map((r) => r.Player));
-    const won26 = new Set(det.data.filter((r) => r.Category === 'Worlds win' && +r.Year === 2026).map((r) => r.Player));
-    const rows = LP.window(det.data.filter((r) => !(+r.Year === 2026 && /^Worlds/.test(r.Category))), br.data, 2013, 2026)
-      .filter((r) => !before.has(r.Player))
-      .map((r) => Object.assign(r, won26.has(r.Player) ? { Player: `${r.Player} (won 2026)`, dim: true } : {}));
-    d = { status: 'ok', data: rows };
-  }
-  LP.stacked(el, d, (a, b) => +b.Total - +a.Total || a.Player.localeCompare(b.Player),
-    'Stacked bars of the 10 highest-scoring players without a Worlds title just before Worlds 2026', 10);
 });
 // Best single years: every player-year's points, split by source. Labels read "Player (Year)".
 LP.FDRAWS.bestyear = ['chartbestyear'];
