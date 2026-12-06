@@ -138,10 +138,26 @@ LP.draw('sub-all', 'all', (el) => {
   el.textContent = `Each bar is split by point source: international achievements in blue, domestic achievements in orange. Hover over a segment for the count and points.`;
 });
 
+// Tooltips: follow the mouse on desktop; on touch screens a tap opens one and a tap anywhere else closes it.
+d3.selection.prototype.hoverTip = function (tip, fn) {
+  return this
+    .on('pointerenter pointermove', function (ev, d) { if (ev.pointerType === 'mouse') fn.call(this, ev, d); })
+    .on('pointerleave', (ev) => { if (ev.pointerType === 'mouse') tip.style('display', 'none'); })
+    .on('click', function (ev, d) {
+      if (ev.pointerType === 'mouse') return;
+      ev.stopPropagation();
+      d3.selectAll('.lp .tip').style('display', 'none');
+      fn.call(this, ev, d);
+    });
+};
+document.addEventListener('click', () => d3.selectAll('.lp .tip').style('display', 'none'));
+window.addEventListener('scroll', () => d3.selectAll('.lp .tip').style('display', 'none'), { passive: true });
+
 LP.tipAt = (tip, el, ev) => {
   const [mx, my] = d3.pointer(ev, el);
-  const tw = tip.node().offsetWidth;
-  tip.style('left', Math.min(Math.max(0, mx + 12), el.clientWidth - tw) + 'px').style('top', (my + 14) + 'px');
+  const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+  const below = my + 14 + th <= el.clientHeight || my - th - 10 < 0;
+  tip.style('left', Math.max(0, Math.min(mx + 12, el.clientWidth - tw)) + 'px').style('top', (below ? my + 14 : my - th - 10) + 'px');
 };
 
 LP.stacked = (el, d, sortFn, label, n, opts) => {
@@ -186,13 +202,12 @@ LP.stacked = (el, d, sortFn, label, n, opts) => {
       g.append('rect').attr('x', x(acc)).attr('y', y(i) + 4).attr('height', rowH - 8)
         .attr('width', Math.max(0, x(acc + v) - x(acc)))
         .style('fill', LP.color(c)).style('fill-opacity', LP.op(c))
-        .on('pointerenter pointermove', (ev) => {
+        .hoverTip(tip, (ev) => {
           tip.style('display', null).html('');
           tip.append('div').text(`${r.Player}${r.Team ? ', ' + r.Team : ''} (${r.Role})`);
           tip.append('div').attr('class', 'm').text(`${c}: ${cnt} × → ${o.tip(v)}`);
           LP.tipAt(tip, el, ev);
-        })
-        .on('pointerleave', () => tip.style('display', 'none'));
+        });
       acc += v;
     });
     g.append('text').attr('x', x(acc) + 6).attr('y', y(i) + rowH / 2).attr('dy', '0.35em').text(o.val(+r.Total));
@@ -278,6 +293,7 @@ LP.draw('chartdom', 'dom', (el) => {
 // Scatter charts: one dot per player, colored by league.
 LP.leagueColor = (lg) => dash.colors[Math.max(0, LP.LEAGUES.indexOf(lg)) % dash.colors.length];
 // Generic scatter: pts carry Player, Role, Region, League, Total, X, Y.
+const narrowHit = (W) => (W < 560 ? 12 : 8);
 LP.scatterPlot = (el, d, toPts, o) => {
   if (d.status === 'loading') return;
   el.classList.remove('dash-skeleton');
@@ -306,7 +322,7 @@ LP.scatterPlot = (el, d, toPts, o) => {
     svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(xe)).attr('y2', y(k * xe))
       .style('stroke', 'var(--cds-text-secondary)').style('stroke-dasharray', '4 4').style('stroke-opacity', 0.7);
     const ft = svg.append('text').attr('x', x(xe) - 4).attr('y', Math.max(m.top + 10, y(k * xe) + 16)).attr('text-anchor', 'end')
-      .text(`typical: ${d3.format('.2f')(k)} ${o.yName} per ${o.xName} pt`);
+      .text(W < 560 ? 'typical split' : `typical: ${d3.format('.2f')(k)} ${o.yName} per ${o.xName} pt`);
     fitBox = ft.node().getBBox();
   }
   const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
@@ -314,25 +330,59 @@ LP.scatterPlot = (el, d, toPts, o) => {
   svg.append('g').selectAll('circle').data(sorted).join('circle')
     .attr('cx', (p) => x(p.X)).attr('cy', (p) => y(p.Y)).attr('r', (p) => p.Total >= 1.5 ? 5 : 3.5)
     .style('fill', (p) => LP.leagueColor(p.League)).style('fill-opacity', (p) => p.Total >= 1.5 ? 0.95 : 0.55)
-    .style('stroke', 'var(--color-panel)').style('stroke-width', 1)
-    .on('pointerenter pointermove', (ev, p) => {
+    .style('stroke', 'var(--color-panel)').style('stroke-width', 1);
+  svg.append('g').selectAll('circle').data(sorted).join('circle')
+    .attr('cx', (p) => x(p.X)).attr('cy', (p) => y(p.Y)).attr('r', narrowHit(W)).style('fill', 'transparent')
+    .hoverTip(tip, (ev, p) => {
       tip.style('display', null).html('');
       tip.append('div').text(`${p.Player} (${p.Role}, ${p.Region})`);
       tip.append('div').attr('class', 'm').text(`${o.xName} ${LP.fmt(p.X)} · ${o.yName} ${LP.fmt(p.Y)} · total ${LP.fmt(p.Total)}`);
       LP.tipAt(tip, el, ev);
-    })
-    .on('pointerleave', () => tip.style('display', 'none'));
-  // Names for the bigger dots; a name is dropped if it would overlap another name or the typical-split label.
-  const placed = fitBox ? [fitBox] : [];
+    });
+  // Labels: every outlier (furthest from the typical split) and the top scorers get a name; the rest get one only
+  // if it fits next to the dot. A name that can't sit beside its dot is moved further out with a leader line.
+  const k = d3.sum(pts, (p) => p.X * p.Y) / (d3.sum(pts, (p) => p.X * p.X) || 1);
+  const narrow = W < 560;
+  const resid = (p) => Math.abs(p.Y - k * p.X);
+  const must = new Set([
+    ...pts.slice().sort((a, b) => resid(b) - resid(a)).slice(0, narrow ? 8 : 12),
+    ...pts.slice().sort((a, b) => b.Total - a.Total).slice(0, narrow ? 6 : 10)
+  ]);
+  const cands = Array.from(new Set([...must, ...pts.filter((p) => p.Total >= 1.5)]))
+    .sort((a, b) => (must.has(b) - must.has(a)) || (b.Total - a.Total));
+  const placed = fitBox ? [{ x: fitBox.x - 2, y: fitBox.y - 2, width: fitBox.width + 4, height: fitBox.height + 4 }] : [];
   const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+  const dots = pts.map((p) => ({ p, x: x(p.X) - 4.5, y: y(p.Y) - 4.5, width: 9, height: 9 }));
   const lab = svg.append('g').style('pointer-events', 'none');
-  pts.filter((p) => p.Total >= 1.5).sort((a, b) => b.Total - a.Total).forEach((p) => {
-    const right = x(p.X) > W - 80;
-    const t = lab.append('text').attr('class', 'name').attr('y', y(p.Y)).attr('dy', '0.35em').text(p.Player)
-      .attr('x', right ? x(p.X) - 7 : x(p.X) + 7).attr('text-anchor', right ? 'end' : 'start');
-    const b = t.node().getBBox();
-    const box = { x: b.x - 2, y: b.y - 1, width: b.width + 4, height: b.height + 2 };
-    if (placed.some((q) => hit(q, box))) t.remove(); else placed.push(box);
+  const dirs = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
+  cands.forEach((p) => {
+    const cx = x(p.X), cy = y(p.Y);
+    const t = lab.append('text').attr('class', 'name').text(p.Player);
+    const tw = t.node().getComputedTextLength(), th = narrow ? 12 : 13;
+    let best = null;
+    for (const dd of (must.has(p) ? [7, 16, 28, 42, 58, 76, 96] : [7])) {
+      for (const [dx, dy] of dirs) {
+        const ax = cx + dx * dd * (dy ? 0.75 : 1), ay = cy + dy * dd * (dx ? 0.75 : 1);
+        const bx = dx > 0 ? ax : dx < 0 ? ax - tw : ax - tw / 2;
+        const by = dy > 0 ? ay : dy < 0 ? ay - th : ay - th / 2;
+        const box = { x: bx - 2, y: by - 1, width: tw + 4, height: th + 2 };
+        if (box.x < m.left || box.x + box.width > W - 2 || box.y < 0 || box.y + box.height > H - m.bottom) continue;
+        if (placed.some((q) => hit(q, box)) || dots.some((q) => q.p !== p && hit(q, box))) continue;
+        best = { box, bx, by, dd };
+        break;
+      }
+      if (best) break;
+    }
+    if (!best) { t.remove(); return; }
+    placed.push(best.box);
+    t.attr('x', best.bx).attr('y', best.by + th / 2).attr('dy', '0.35em');
+    if (best.dd > 10) {
+      const nx = Math.max(best.box.x, Math.min(cx, best.box.x + best.box.width));
+      const ny = Math.max(best.box.y, Math.min(cy, best.box.y + best.box.height));
+      const a = Math.atan2(ny - cy, nx - cx);
+      lab.insert('line', 'text').attr('x1', cx + Math.cos(a) * 6).attr('y1', cy + Math.sin(a) * 6).attr('x2', nx).attr('y2', ny)
+        .style('stroke', 'var(--cds-text-secondary)').style('stroke-width', 0.8).style('stroke-opacity', 0.6);
+    }
   });
 };
 
@@ -445,13 +495,12 @@ dash.draw('armies', (el) => {
       g.append('text').attr('class', 'name').attr('x', labelW - 8).attr('y', y + rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(LP.abbr(r.Player));
       g.append('rect').attr('x', x(0)).attr('y', y + 4).attr('height', rowH - 8).attr('rx', 2).attr('width', Math.max(2, x(r.S) - x(0)))
         .style('fill', LP.leagueColor(lg)).style('fill-opacity', i === 0 ? 1 : 0.75)
-        .on('pointerenter pointermove', (ev) => {
+        .hoverTip(tip, (ev) => {
           tip.style('display', null).html('');
           tip.append('div').text(r.Player);
           tip.append('div').attr('class', 'm').text(`${pct(r.S)} of ${lg}'s international points · ${LP.fmt(r.V)} pts`);
           LP.tipAt(tip, box, ev);
-        })
-        .on('pointerleave', () => tip.style('display', 'none'));
+        });
       g.append('text').attr('x', x(r.S) + 6).attr('y', y + rowH / 2).attr('dy', '0.35em').text(`${pct(r.S)} · ${LP.fmt(r.V)}`);
     });
   });
@@ -526,13 +575,12 @@ dash.draw('chartrunsall', (el) => {
       const v = +o.Contribution;
       g.append('rect').attr('x', x(acc)).attr('y', y + 4).attr('height', rowH - 8).attr('width', Math.max(0, x(acc + v) - x(acc)))
         .style('fill', LP.STAGEC[o.Stage]).style('stroke', 'var(--color-panel)').style('stroke-width', 1)
-        .on('pointerenter pointermove', (ev) => {
+        .hoverTip(tip, (ev) => {
           tip.style('display', null).html('');
           tip.append('div').text(`${r.year} ${r.champ} vs ${o.Opponent} (${o.Stage.toLowerCase()}): ${o['Games won']} of ${r.n} games won`);
           tip.append('div').attr('class', 'm').text(`Opponent strength ${LP.fmt(+o['Opponent strength'])} · ${o.Lineup}`);
           LP.tipAt(tip, el, ev);
-        })
-        .on('pointerleave', () => tip.style('display', 'none'));
+        });
       acc += v;
     });
     g.append('text').attr('x', x(acc) + 6).attr('y', y + rowH / 2).attr('dy', '0.35em').text(LP.fmt(r.total));
@@ -798,13 +846,12 @@ LP.whatifChart = (el, d, aria) => {
       .text(`${LP.fmt(w)}${ch ? ` (${ch > 0 ? '+' : '−'}${LP.fmt(Math.abs(ch))})` : ''}`);
     g.append('rect').attr('x', labelW).attr('y', cy - rowH / 2).attr('width', Math.max(0, W - labelW)).attr('height', rowH)
       .style('fill', 'transparent')
-      .on('pointerenter pointermove', (ev) => {
+      .hoverTip(tip, (ev) => {
         tip.style('display', null).html('');
         tip.append('div').text(`${r.Player} (${r.Role})`);
         tip.append('div').attr('class', 'm').text(`What-if ${LP.fmt(w)}, #${r['What-if rank']} · actual ${LP.fmt(a)}, #${r['Actual rank']}`);
         LP.tipAt(tip, el, ev);
-      })
-      .on('pointerleave', () => tip.style('display', 'none'));
+      });
   });
 };
 LP.draw('chartnoworlds', 'noworlds', (el) => LP.whatifChart(el, dash.data('noworlds'), 'Actual and no-Worlds legacy points for the top 20 players if Worlds did not exist'));
@@ -878,12 +925,11 @@ LP.dotRows = (el, rows, o) => {
       .style('stroke', 'var(--color-panel)').style('stroke-width', 1));
     g.append('text').attr('x', W - valW + 8).attr('y', cy).attr('dy', '0.35em').text(o.val(r));
     g.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).style('fill', 'transparent')
-      .on('pointerenter pointermove', (ev) => {
+      .hoverTip(tip, (ev) => {
         tip.style('display', null).html('');
         o.tip(r).forEach((t, k) => tip.append('div').attr('class', k ? 'm' : null).text(t));
         LP.tipAt(tip, el, ev);
-      })
-      .on('pointerleave', () => tip.style('display', 'none'));
+      });
   });
 };
 LP.legendItems = (ul, items) => {
@@ -940,13 +986,12 @@ LP.draw('chartwestwins', 'westwins', (el) => {
       if (!v) return;
       g.append('rect').attr('x', x(acc)).attr('y', y + 4).attr('height', rowH - 8).attr('width', Math.max(0, x(acc + v) - x(acc)))
         .style('fill', c).style('stroke', 'var(--color-panel)').style('stroke-width', 1)
-        .on('pointerenter pointermove', (ev) => {
+        .hoverTip(tip, (ev) => {
           tip.style('display', null).html('');
           tip.append('div').text(`${r.Player} (${r.Role}, ${r.Region}): ${v} wins against ${lg} teams`);
           tip.append('div').attr('class', 'm').text(`${r.W} wins in ${r.G} games against the East (${LP.pct(+r['Win rate'])}) · vs LCK ${r['LCK W']}–${r['LCK L']} · vs LPL ${r['LPL W']}–${r['LPL L']}`);
           LP.tipAt(tip, el, ev);
-        })
-        .on('pointerleave', () => tip.style('display', 'none'));
+        });
       acc += v;
     });
     g.append('text').attr('x', x(acc) + 6).attr('y', y + rowH / 2).attr('dy', '0.35em').text(r.W);
@@ -1006,15 +1051,14 @@ dash.draw('chartunlikely', (el) => {
     g.append('text').attr('class', 'name').attr('x', labelW - 8).attr('y', y + rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(lab(r));
     g.append('rect').attr('x', x(0)).attr('y', y + 5).attr('height', rowH - 10).attr('rx', 2).attr('width', Math.max(2, x(1 / +r.RawChance) - x(0)))
       .style('fill', i === 0 ? LP.STYLE['Worlds win'] : LP.STYLE['Worlds semifinal'])
-      .on('pointerenter pointermove', (ev) => {
+      .hoverTip(tip, (ev) => {
         tip.style('display', null).html('');
         tip.append('div').text(`${lab(r)}: ${val(r)} to win all three knockout series`);
         ['Quarterfinal', 'Semifinal', 'Final'].forEach((k) => {
           if (r[k + ' opponent']) tip.append('div').attr('class', 'm').text(`${k} vs ${r[k + ' opponent']}, ${r[k + ' score']}: ${pct(+r[k + ' raw'])} chance`);
         });
         LP.tipAt(tip, el, ev);
-      })
-      .on('pointerleave', () => tip.style('display', 'none'));
+      });
     g.append('text').attr('x', x(1 / +r.RawChance) + 6).attr('y', y + rowH / 2).attr('dy', '0.35em').text(val(r));
   });
 });
@@ -1107,3 +1151,23 @@ dash.draw('detail', (tb) => {
       add(r.Year, 'l'); add(r.Achievement, 'l'); add(r.Category, 'l'); add(d3.format('.3f')(+r.Points));
     });
 });
+
+// Highlight the section in view in the sticky navigation.
+(() => {
+  const links = new Map(Array.from(document.querySelectorAll('nav.toc a')).map((a) => [a.getAttribute('href').slice(1), a]));
+  if (!('IntersectionObserver' in window) || !links.size) return;
+  const seen = new Map();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+    let best = null, bestR = 0;
+    seen.forEach((r, id) => { if (r > bestR) { best = id; bestR = r; } });
+    links.forEach((a, id) => {
+      const on = id === best;
+      a.classList.toggle('on', on);
+      if (on && a.scrollIntoView && a.parentElement.scrollWidth > a.parentElement.clientWidth) {
+        a.parentElement.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
+      }
+    });
+  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+  links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();

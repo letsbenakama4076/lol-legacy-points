@@ -9,125 +9,181 @@
 <meta property="og:description" content="A points system for every LCK, LPL, LEC and LCS pro's career since 2013: GOAT rankings, clutch players, the greatest years and title runs, and what-ifs.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <style>
   :root {
     color-scheme: light dark;
-    --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-anthropic-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --cds-font-size-title: 1.75rem;
+    --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --cds-font-size-title: 1.6rem;
     --cds-font-size-heading: 1.125rem;
-    --cds-font-size-body: 0.9375rem;
+    --cds-font-size-body: 0.95rem;
     --cds-font-size-caption: 0.8125rem;
     --cds-font-weight-medium: 600;
-    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 24px;
-    --cds-pad-xs: 6px; --cds-pad-sm: 10px; --cds-pad-lg: 24px;
-    --cds-radius: 8px;
-    --page-bg: #f6f5f1;
-    --color-fg: #1f1e1c;
-    --color-fg-muted: #6b6963;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 28px;
+    --cds-pad-xs: 8px; --cds-pad-sm: 12px; --cds-pad-lg: 32px;
+    --cds-radius: 10px;
+    --radius-card: 18px;
+    --accent: #2f63c4;
+    --accent-soft: rgba(47, 99, 196, .07);
+    --page-bg: #f4f5f7;
+    --color-fg: #15171c;
+    --color-fg-muted: #626774;
     --color-panel: #ffffff;
-    --color-border-line: #e3e1da;
-    --cds-text-secondary: #6b6963;
-    --cds-surface-popover: #ffffff;
-    --cds-border: #d9d6cd;
-    --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .12);
-    --cds-chart-grid: #ecebe5;
+    --color-border-line: #e7e8ec;
+    --cds-text-secondary: #6b7080;
+    --cds-surface-popover: rgba(255, 255, 255, .96);
+    --cds-border: #e2e4e9;
+    --cds-shadow-popover: 0 10px 30px rgba(20, 24, 33, .14), 0 2px 6px rgba(20, 24, 33, .06);
+    --cds-chart-grid: #eef0f3;
+    --card-shadow: 0 1px 2px rgba(20, 24, 33, .04), 0 8px 28px rgba(20, 24, 33, .05);
+    --nav-bg: rgba(244, 245, 247, .82);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --page-bg: #1a1a19;
-      --color-fg: #ecebe7;
-      --color-fg-muted: #a3a19a;
-      --color-panel: #242422;
-      --color-border-line: #3a3936;
-      --cds-text-secondary: #a3a19a;
-      --cds-surface-popover: #2e2e2b;
-      --cds-border: #45443f;
-      --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .5);
-      --cds-chart-grid: #33332f;
+      --accent: #7fa6ef;
+      --accent-soft: rgba(127, 166, 239, .09);
+      --page-bg: #0d0f13;
+      --color-fg: #eceef2;
+      --color-fg-muted: #9aa0ad;
+      --color-panel: #161920;
+      --color-border-line: #262a33;
+      --cds-text-secondary: #9aa0ad;
+      --cds-surface-popover: rgba(30, 34, 43, .97);
+      --cds-border: #323744;
+      --cds-shadow-popover: 0 10px 30px rgba(0, 0, 0, .5);
+      --cds-chart-grid: #222630;
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .25);
+      --nav-bg: rgba(13, 15, 19, .8);
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page-bg); -webkit-text-size-adjust: 100%; }
-  main { max-width: 1080px; margin: 0 auto; padding: 32px 16px 48px; }
-  a { color: #2f63c4; }
-  @media (prefers-color-scheme: dark) { a { color: #7fa6ef; } }
-  .dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 8px; }
-  .dash-select:disabled { opacity: .45; }
-  @keyframes lp-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-  .dash-skeleton { background: var(--cds-chart-grid); border-radius: var(--cds-radius); animation: lp-pulse 1.4s ease-in-out infinite; }
-  footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  @media (max-width: 700px) { main { padding: 20px 10px 32px; } .lp .card { padding: 16px !important; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--page-bg); color: var(--color-fg); font-family: var(--font-sans); line-height: 1.55; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  b { font-weight: 650; }
 
-  .lp { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
-  .lp h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
-  .lp .lede { font-size: var(--cds-font-size-body); color: var(--color-fg); margin: 0 0 var(--cds-gap-lg); }
-  .lp .lede b { font-variant-numeric: tabular-nums; }
-  .lp h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-  .lp h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-  .lp .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
-  .lp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); margin-bottom: var(--cds-gap-lg); }
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 20px 8px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; margin: 0 0 20px; }
+  .hero h1 span { background: linear-gradient(90deg, #2f63c4, #27b0d8 55%, #e0701f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { font-size: 1.02rem; color: var(--color-fg-muted); max-width: 78ch; margin: 0 0 14px; }
+  .hero .lede b { color: var(--color-fg); }
+  .hero .lede:first-of-type { font-size: 1.15rem; color: var(--color-fg); }
+
+  nav.toc { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--color-border-line); margin-top: 24px; }
+  nav.toc .in { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  nav.toc .in::-webkit-scrollbar { display: none; }
+  nav.toc a { flex: none; font-size: .8125rem; font-weight: 550; color: var(--color-fg-muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; transition: background .15s, color .15s; }
+  nav.toc a:hover, nav.toc a.on { color: var(--color-fg); background: var(--color-panel); box-shadow: 0 0 0 1px var(--color-border-line); }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; counter-reset: sec; }
+  .dash-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: .8125rem; font-weight: 500; color: var(--color-fg); background: var(--color-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 7px 32px 7px 14px; cursor: pointer; transition: border-color .15s; }
+  .dash-select:hover { border-color: var(--cds-text-secondary); }
+  .dash-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dash-select:disabled { opacity: .4; cursor: default; }
+  input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
+  @keyframes lp-pulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+  .dash-skeleton { background: var(--cds-chart-grid); border-radius: 12px; animation: lp-pulse 1.4s ease-in-out infinite; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 8px 20px 48px; font-size: .8125rem; color: var(--color-fg-muted); text-align: center; }
+
+  .lp { font-family: var(--font-sans); color: var(--color-fg); }
+  .lp h2 { font-size: var(--cds-font-size-heading); font-weight: 650; margin: 0 0 var(--cds-gap-xs); }
+  .lp h3 { font-size: var(--cds-font-size-body); font-weight: 650; margin: 0 0 var(--cds-gap-xs); letter-spacing: -.005em; }
+  .lp .sub { font-size: var(--cds-font-size-caption); line-height: 1.55; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 92ch; }
+  .lp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--radius-card); padding: var(--cds-pad-lg); margin-bottom: var(--cds-gap-lg); box-shadow: var(--card-shadow); }
   .lp .row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-start; justify-content: space-between; margin-bottom: var(--cds-gap-sm); }
   .lp .row > div { flex: 1 1 auto; min-width: 0; }
   .lp .cfilters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin: 0 0 var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  .lp .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); padding: 0; list-style: none; }
+  .lp .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .78rem; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); padding: 0; list-style: none; }
   .lp .legend li { display: flex; align-items: center; gap: 6px; }
-  .lp .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .lp .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
   .lp .chartbox { position: relative; min-height: 300px; }
   .lp .chartbox:not(.dash-skeleton) { min-height: 0 !important; }
-  .lp .chartbox svg { display: block; width: 100%; }
-  .lp .chartbox text, .lp .split2 text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
-  .lp .chartbox text.name, .lp .split2 text.name { fill: var(--color-fg); }
-  .lp .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
-  .lp .tip .m { color: var(--cds-text-secondary); }
-  .lp .tablewrap { overflow-x: auto; }
+  .lp .chartbox svg { display: block; width: 100%; overflow: visible; }
+  .lp .chartbox text, .lp .split2 text { font-size: 12px; fill: var(--cds-text-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  .lp .chartbox text.name, .lp .split2 text.name { fill: var(--color-fg); font-weight: 500; }
+  .lp .chartbox rect[style*="fill"]:not([style*="transparent"]) { shape-rendering: geometricPrecision; }
+  .lp .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 12px; padding: 9px 12px; font-size: .78rem; line-height: 1.45; white-space: normal; width: max-content; max-width: min(360px, calc(100vw - 48px)); z-index: 5; }
+  .lp .tip div:first-child { font-weight: 600; }
+  .lp .tip .m { color: var(--cds-text-secondary); font-weight: 400; }
+  .lp .tablewrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: 12px; }
   .lp table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-  .lp th, .lp td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
-  .lp th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); vertical-align: bottom; }
+  .lp th, .lp td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .lp tbody tr:last-child td { border-bottom: none; }
+  .lp tbody tr:hover td { background: var(--accent-soft); }
+  .lp th { font-weight: 600; color: var(--color-fg-muted); vertical-align: bottom; font-size: .75rem; }
   .lp th.l, .lp td.l { text-align: left; }
-  .lp thead tr.grp th { border-bottom: none; text-align: center; color: var(--color-fg); }
+  .lp thead tr.grp th { border-bottom: none; text-align: center; color: var(--color-fg); font-size: .78rem; padding-top: 12px; }
   .lp td.zero { color: var(--color-fg-muted); opacity: .45; }
   .lp td[data-n]::after { content: attr(data-n); display: block; font-size: 0.85em; color: var(--color-fg-muted); }
-  .lp td.tot { font-weight: var(--cds-font-weight-medium); }
+  .lp td.tot { font-weight: 650; }
   .lp table.strength tr.grp th:not(:first-child), .lp table.strength tr:not(.grp) > :is(th, td):is(:nth-child(2), :nth-child(6), :nth-child(10)) { border-left: 1px solid var(--color-border-line); }
-  .lp details summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  .lp details p, .lp details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 75ch; }
-  .lp ul.rules { margin: 0; padding-left: 1.2em; }
-  .lp ul.rules { margin-top: var(--cds-gap-sm); }
-  .lp ul.rules li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
-  .lp .simform input:not([type=checkbox]) { font: inherit; font-size: var(--cds-font-size-body); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); min-width: 200px; }
-  .lp ol.lineups { margin: 0; padding-left: 0; list-style: none; }
-  .lp .group > h2.section-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); text-transform: none; margin: 0 0 var(--cds-gap-lg); padding-bottom: var(--cds-gap-sm); border-bottom: 2px solid var(--color-fg); }
-  .lp .group > h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-  .lp .group > h3.subhead { margin-top: var(--cds-gap-lg); padding-top: var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); }
-  .lp .group h3.gh { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-  .lp .group .gsub + .gsub { margin-top: var(--cds-gap-lg); padding-top: var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); }
-  .lp ol.lineups li { font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-sm); }
+  .lp details { border: 1px solid var(--color-border-line); border-radius: 12px; padding: 12px 16px; }
+  .lp details summary { cursor: pointer; font-size: var(--cds-font-size-body); font-weight: 600; color: var(--color-fg); }
+  .lp details p, .lp details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 85ch; }
+  .lp ul.rules { margin: var(--cds-gap-md) 0 0; padding-left: 1.2em; }
+  .lp ul.rules li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); line-height: 1.6; }
+  .lp .simform input:not([type=checkbox]) { font: inherit; font-size: var(--cds-font-size-body); padding: 8px 14px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); min-width: 200px; }
+  .lp ol.lineups { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+  .lp ol.lineups li { font-size: var(--cds-font-size-body); margin: 0; padding: 12px 16px; border: 1px solid var(--color-border-line); border-radius: 12px; }
+  .lp ol.lineups li:first-child { background: var(--accent-soft); border-color: transparent; }
   .lp ol.lineups .m { color: var(--color-fg-muted); }
+  .lp .group { counter-increment: sec; }
+  .lp .group > h2.section-title { font-size: clamp(1.45rem, 3.2vw, 1.9rem); font-weight: 750; letter-spacing: -.025em; line-height: 1.15; margin: 0 0 var(--cds-gap-lg); padding: 0; border: none; display: flex; align-items: baseline; gap: 12px; }
+  .lp .group > h2.section-title::before { content: counter(sec, decimal-leading-zero); font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; transform: translateY(-3px); }
+  .lp .group > h3 { font-size: var(--cds-font-size-heading); font-weight: 650; margin: 0 0 var(--cds-gap-xs); }
+  .lp .group > h3.subhead { margin-top: var(--cds-gap-lg); padding-top: var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); }
+  .lp .group h3.gh { font-size: 1.15rem; font-weight: 700; letter-spacing: -.012em; line-height: 1.3; margin: 0 0 8px; }
+  .lp .group .gsub + .gsub { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--color-border-line); }
   .lp .lookup { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
-  .lp .lookup input { font: inherit; font-size: var(--cds-font-size-body); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); min-width: 220px; }
-  .lp .facts { display: flex; flex-wrap: wrap; gap: var(--cds-gap-lg); margin: var(--cds-gap-md) 0; }
-  .lp .facts div { display: flex; flex-direction: column; }
-  .lp .facts .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  .lp .facts .v { font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
-  .lp .callout { font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-md); }
+  .lp .lookup input { font: inherit; font-size: var(--cds-font-size-body); padding: 9px 16px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); min-width: 240px; }
+  .lp input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .lp .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: var(--cds-gap-md) 0; }
+  .lp .facts div { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; background: var(--page-bg); border-radius: 12px; }
+  .lp .facts .k { font-size: .72rem; font-weight: 500; color: var(--color-fg-muted); }
+  .lp .facts .v { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .lp .callout { font-size: var(--cds-font-size-body); line-height: 1.6; margin: 0 0 var(--cds-gap-md); padding: 12px 16px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 4px 12px 12px 4px; }
+  .lp .callout + .callout { margin-top: -6px; }
   .lp .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
   .lp .toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--color-fg); }
-  .lp .toggle:has(input:disabled) { opacity: .45; }
-  .lp .split2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-lg) 32px; }
-  .lp .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-lg) 32px; }
+  .lp .toggle:has(input:disabled) { opacity: .4; }
+  .lp .split2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-lg) 36px; }
+  .lp .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-lg) 36px; }
   .lp .roles .chartbox { min-height: 266px; }
-  @media (max-width: 700px) { .lp .split2, .lp .roles { grid-template-columns: minmax(0, 1fr); } }
+  .lp .roles h3, .lp .split2 > div > h3 { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 8px; }
+  @media (max-width: 700px) {
+    .lp .split2, .lp .roles { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 36px 16px 4px; }
+    main { padding: 16px 10px 32px; }
+    nav.toc .in { padding: 8px 12px; }
+    .lp .card { padding: 20px 14px; border-radius: 16px; }
+    .lp .group .gsub + .gsub { margin-top: 28px; padding-top: 26px; }
+    .lp .chartbox text, .lp .split2 text { font-size: 11px; }
+    .lp .callout { padding: 10px 12px; }
+  }
 </style>
 </head>
 <body>
-<main class="lp">
-  <h1 id="title">League of Legends legacy points</h1>
+<header class="hero lp">
+  <div class="eyebrow">LCK · LPL · LEC · LCS · 2013–2026</div>
+  <h1 id="title">League of Legends <span>legacy points</span></h1>
   <p class="lede" id="intro">League of Legends legacy points are a system for assigning numerical values to a player's achievements over the course of their career. Legacy points can be used to better understand where players should stand in greatest-of-all-time discussions, and contextualize the different ways players have dominated over the years.</p>
   <p class="lede" id="method">Every pro in the LCK, LPL, LEC and LCS from 2013 onwards earns points for what they achieved. A Worlds title is worth 1 point, and everything else is measured against it: MSI 1/3, First Stand 1/4. Finals MVPs add an additional 25% of the given title's value. <b>Losing in the finals at an international counts for something, but the way you lose matters</b>; pushing your opponent to 5 games earns you half the points of the title itself, but dropping in 3 games earns you only one quarter. Points are also awarded for making semifinals or quarterfinals at Worlds (1/8 and 1/16, respectively). At home, a year's worth of domestic titles is worth 1/3, plus up to 1/2 for MVP awards and up to 1/4 for All-Pro selections. In years before those awards existed, title winners and finalists get stand-in credit instead. </p>
   <p class="lede"><b>In weaker regions, domestic achievements matter less, but international achievements matter more.</b> Domestic points are scaled by how strong the league was that year, using a region Elo built from international games. In return, players from weaker leagues earn a little extra for international results: points taken off their league's domestic ceiling in one year are refunded on the international stage the year after. For example, a domestic title won in 2026 by a Western team was worth about 30% less, but a Worlds title won in 2027 by a Western team would be worth about 12% more. <b>The total opportunity to score points remains equal across regions</b>, with at most one year of lag.</p>
   <p class="lede">Full rules can be seen <a href="#rules" id="rules-link">here</a>.</p>
-
+</header>
+<nav class="toc" aria-label="Sections"><div class="in">
+  <a href="#best-group">The best ever</a>
+  <a href="#flavors-group">Flavors of greatness</a>
+  <a href="#whatifs-group">What ifs</a>
+  <a href="#goatruns-group">Greatest achievements</a>
+  <a href="#teams-card">Greatest teams</a>
+  <a href="#appendix">Appendix</a>
+</div></nav>
+<main class="lp">
   <section class="card group" id="best-group">
     <h2 class="section-title">The best to ever do it</h2>
     <div class="gsub" id="chart-card">
@@ -241,7 +297,7 @@
     </div>
     <div class="gsub" id="elim-card">
     <h3 class="gh">Bright lights merchants: Winning when it matters, and <i>losing</i> when it doesn't</h3>
-    <p class="sub">How players do in the clutch games of Worlds knockout series (quarterfinals, semifinals and finals, 2013–2026), compared with how they do everywhere else. Clutch games are weighted by how much is riding on them: Game 3 do-or-die (down 0–2) and Game 4 close-out (up 2–1) count once, and Game 4 do-or-die (down 1–2) and Game 5 count twice. The blue dot is the player's win rate across those games with that weighting. The grey dot is their win rate in all their other games at Worlds, MSI and First Stand. The number on the right is the difference. Players with at least 6 games 4 and 5. These are small samples, so one series can move a player by 20 points. Hover over a row for the records.</p>
+    <p class="sub">How players do in the clutch games of Worlds knockout series (quarterfinals, semifinals and finals, 2013–2026), compared with how they do everywhere else. Clutch games are weighted by how much is riding on them: Game 3 do-or-die (down 0–2) and Game 4 close-out (up 2–1) count once, and Game 4 do-or-die (down 1–2) and Game 5 count twice. The blue dot is the player's win rate across those games with that weighting. The grey dot is their win rate in all their other games at Worlds, MSI and First Stand. The number on the right is the difference. Players with at least 6 games 4 and 5. These are small samples, so one series can move a player by 20 points. Hover or tap a row for the records.</p>
     <p class="callout"><b>Bang, Wolf, Bengi, JieJie, and Zeka</b> are the ultimate bright lights merchants. When the going gets tough, their winrate <i>climbs</i> by 10-16 percentage points, like a Yasuo hitting his 10-death powerspike. When the stakes are low, they (comparatively) seem to phone it in.</p>
     <p class="callout">On the other end, Bdd, Ming, PraY, Xiaohu, and Ruler have the largest drop off in the clutch.</p>
     <div class="cfilters" data-f="g45"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
@@ -250,7 +306,7 @@
     </div>
     <div class="gsub" id="westwins-card">
     <h3 class="gh">The most game wins against the East (will the West win?)</h3>
-    <p class="sub">Western (LEC and LCS) players only: every game won against an LCK or LPL team at Worlds, MSI and First Stand, 2013–2026 (play-ins included), split by opponent league. Top 20; hover over a bar for the full record. A player's league is their home league over their career.</p>
+    <p class="sub">Western (LEC and LCS) players only: every game won against an LCK or LPL team at Worlds, MSI and First Stand, 2013–2026 (play-ins included), split by opponent league. Top 20; hover or tap a bar for the full record. A player's league is their home league over their career.</p>
     <p class="callout">Maybe the only thing that really matters for a Western player is taking games off of the East, and <b>Caps has done it more than anyone else, by a lot.</b></p>
     <div class="cfilters" data-f="westwins"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="League"><option value="">LEC and LCS</option><option>LEC</option><option>LCS</option></select></div>
     <ul class="legend" data-draw="westwins-legend"></ul>
@@ -320,21 +376,21 @@
     <h2 class="section-title">The greatest achievements of all time</h2>
     <div class="gsub" id="bestyear-card">
     <h3 class="gh">The most legacy points earned in a single year</h3>
-    <p class="sub">Every player's points from one calendar year, split by source with the same colors as the first chart. Top 20 player-years; hover over a segment for the count and points.</p>
+    <p class="sub">Every player's points from one calendar year, split by source with the same colors as the first chart. Top 20 player-years; hover or tap a segment for the count and points.</p>
     <p class="callout"><b>Knight's 2026 is the greatest single year ever</b>, at 2.51 points, ahead of MaRin's 2015 (2.13) and Faker's 2016 (2.02). His BLG teammates ON, Viper, Bin and Xun all land in the top 7 too.</p>
     <div class="cfilters" data-f="bestyear"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
     <div class="chartbox dash-skeleton" data-draw="chartbestyear" style="min-height: 506px"></div>
     </div>
     <div class="gsub" id="runs-card">
     <h3 class="gh">Godslayers: The hardest Worlds title runs, measured by greatness overcome</h3>
-    <p class="sub">Every Worlds champion, scored by the average strength of the opponents they beat. A lineup's strength is the sum of its five players' career legacy points per year played. Careers are counted in full, including years after that Worlds, so this measures how great the opponents turned out to be; early titles score low partly because those careers had fewer awards to earn. Teams from outside the four major leagues count as 0. Every opponent each champion defeated in the main event, groups or Swiss included (play-ins left out), weighted by the number of games won against them: the score is the average strength of the lineups they beat. Beating a team 3–1 in a series counts three times; a single group-stage win counts once. Games won inside a series the champion lost don't count (only one case: BLG's 1–2 Swiss loss to TES in 2026). Each segment is one opponent's share of that average. Because it's an average, longer or shorter formats don't inflate the score. Hover over a segment for the games won and the lineup.</p>
+    <p class="sub">Every Worlds champion, scored by the average strength of the opponents they beat. A lineup's strength is the sum of its five players' career legacy points per year played. Careers are counted in full, including years after that Worlds, so this measures how great the opponents turned out to be; early titles score low partly because those careers had fewer awards to earn. Teams from outside the four major leagues count as 0. Every opponent each champion defeated in the main event, groups or Swiss included (play-ins left out), weighted by the number of games won against them: the score is the average strength of the lineups they beat. Beating a team 3–1 in a series counts three times; a single group-stage win counts once. Games won inside a series the champion lost don't count (only one case: BLG's 1–2 Swiss loss to TES in 2026). Each segment is one opponent's share of that average. Because it's an average, longer or shorter formats don't inflate the score. Hover or tap a segment for the games won and the lineup.</p>
     <p class="callout"><b>BLG's 2026 title had the toughest opposition on average</b> (1.98 per game), ahead of T1 in 2024 (1.79) and DRX in 2022 (1.67).</p>
     <ul class="legend" data-draw="runsall-legend"></ul>
     <div class="chartbox dash-skeleton" data-draw="chartrunsall" style="min-height: 390px"></div>
     </div>
     <div class="gsub" id="unlikely-card">
     <h3 class="gh">Defiers of the odds: The most unlikely Worlds title runs, measured by betting odds (2018 onwards)</h3>
-    <p class="sub">Every Worlds champion from 2018 to 2026, ranked by how unlikely it was to win its three knockout series (quarterfinal, semifinal and final). Each series' chance comes from pre-match betting odds with the bookmaker's margin removed. The run's chance is the three multiplied together; groups, Swiss and play-ins aren't counted. Hover over a bar for each series.</p>
+    <p class="sub">Every Worlds champion from 2018 to 2026, ranked by how unlikely it was to win its three knockout series (quarterfinal, semifinal and final). Each series' chance comes from pre-match betting odds with the bookmaker's margin removed. The run's chance is the three multiplied together; groups, Swiss and play-ins aren't counted. Hover or tap a bar for each series.</p>
     <p class="callout"><b>DRX's 2022 run stands alone</b>: about a 1-in-83 shot, beating EDG, Gen.G and T1 as the heavy underdog each time. EDG in 2021 and T1 in 2024 are next, at about 1 in 12. DAMWON's 2020 title was the most expected, at about 1 in 3.</p>
     <div class="chartbox dash-skeleton" data-draw="chartunlikely" style="min-height: 278px"></div>
     </div>
@@ -349,7 +405,7 @@
     <ol class="lineups" data-draw="listlineups"></ol>
 
     <h3 id="armies-card" class="subhead">Which organizations carried their region internationally?</h3>
-    <p class="sub">Each league's international results (Worlds, MSI and First Stand finishes, counted once per team; individual MVPs left out), 2013–2026, and each organization's share of that total. Renamed organizations are combined under their current name (for example, Samsung as Gen.G and DAMWON as Dplus KIA). Hover over a bar for the full name. Top 8 per league, on one scale across all four.</p>
+    <p class="sub">Each league's international results (Worlds, MSI and First Stand finishes, counted once per team; individual MVPs left out), 2013–2026, and each organization's share of that total. Renamed organizations are combined under their current name (for example, Samsung as Gen.G and DAMWON as Dplus KIA). Hover or tap a bar for the full name. Top 8 per league, on one scale across all four.</p>
     <div class="split2" data-draw="armies"></div>
 
     <h3 id="orgs-card" class="subhead">The greatest organizations of all time</h3>
