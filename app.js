@@ -807,7 +807,7 @@ LP.whatifChart = (el, d, aria) => {
   if (d.status === 'loading') return;
   el.classList.remove('dash-skeleton');
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load its data.' : '—'; return; }
-  const rows = d.data.filter((r) => !LP.role || r.Role === LP.role).sort((a, b) => +b['What-if total'] - +a['What-if total']).slice(0, 20);
+  const rows = d.data.filter((r) => (!LP.role || r.Role === LP.role) && (!LP.side || LP.inLeague(LP.league(r)))).sort((a, b) => +b['What-if total'] - +a['What-if total']).slice(0, 20);
   el.replaceChildren();
   if (!rows.length) { el.textContent = 'No players for this role.'; return; }
   const W = el.clientWidth || 600, rowH = 24, top = 4, bottom = 22;
@@ -851,6 +851,8 @@ LP.whatifChart = (el, d, aria) => {
   });
 };
 LP.draw('chartnoworlds', 'noworlds', (el) => LP.whatifChart(el, dash.data('noworlds'), 'Actual and no-Worlds legacy points for the top 20 players if Worlds did not exist'));
+LP.FDRAWS.nosqrt = ['chartnosqrt'];
+LP.draw('chartnosqrt', 'nosqrt', (el) => LP.whatifChart(el, dash.data('whatif_nosqrt'), 'Actual and what-if legacy points for the top 20 players if region strength weights had no square root'));
 LP.draw('chartwhatif', 'whatif', (el) => LP.whatifChart(el, dash.data('whatif'), 'Actual and what-if legacy points for the top 20 players if Faker had lost every Worlds final'));
 
 // Swapped finals (G2 2019, Gen.G 2026): only the ten finalists change, so show each of them, actual vs what-if.

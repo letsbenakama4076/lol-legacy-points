@@ -5,7 +5,7 @@
 // and when the window is resized.
 (function () {
   const DATASETS = ['breakdown', 'detail', 'eastrate', 'g45', 'runsall', 'sim', 'simconst', 'strength',
-    'unlikely', 'whatif', 'whatif_g2', 'whatif_gen'];
+    'unlikely', 'whatif', 'whatif_g2', 'whatif_gen', 'whatif_nosqrt'];
   const store = {};
   const calcs = {};
   const calcCache = {};

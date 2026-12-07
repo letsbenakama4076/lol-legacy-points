@@ -371,6 +371,15 @@
 
   <section class="card group" id="whatifs-group">
     <h2 class="section-title">What ifs</h2>
+    <div class="gsub" id="nosqrt-card">
+    <h3 class="gh">Hypothetical: What if region strength was weighted more heavily?</h3>
+    <p class="sub">Region-strength weights without the square root, so weaker leagues' domestic results count for less (and their international results earn back more). Grey dot: actual score. Blue dot: what-if score.</p>
+    <details class="more"><summary>Details</summary><p>Domestic titles, MVPs and All-Pro picks are weighted by min(1, 2 × P) instead of √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league. A league that's a coin flip against the best still counts in full, but the LCS's 2026 weight, for example, drops from 0.68 to 0.46. The underdog refund on international results grows to match, so each region's total opportunity to score stays equal. Every result stays as it happened. Top 20 by what-if score; use the region filter to see each league.</p></details>
+    <p class="callout"><b>The West takes the biggest hit.</b> Caps falls from 9th to 14th, and Bjergsen from 51st to 76th. CoreJJ's LCS career drops to 0.95 points, just below his Worlds title (1.00). The top 8 doesn't change.</p>
+    <p class="callout">It does flip the closest GOAT race: <b>Bin (4.64) edges past Zeus (4.63) as the top-laner GOAT.</b> The LPL was rated weaker in 2025, so BLG's 2026 Worlds title earns a bigger underdog refund.</p>
+    <div class="cfilters" data-f="nosqrt"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
+    <div class="chartbox dash-skeleton" data-draw="chartnosqrt" style="min-height: 506px"></div>
+    </div>
     <div class="gsub" id="noworlds-card">
     <h3 class="gh">Hypothetical: What if Worlds didn't exist?</h3>
     <p class="sub">Every Worlds result removed; everything else kept. Grey dot: actual score. Blue dot: without Worlds.</p>
