@@ -211,14 +211,15 @@
   <p class="lede" id="method">Every pro in the LCK, LPL, LEC and LCS from 2013 onwards earns points for what they achieved. A Worlds title is worth 1 point, and everything else is measured against it: MSI 1/3, First Stand 1/4. Finals MVPs add an additional 25% of the given title's value. <b>Losing in the finals at an international counts for something, but the way you lose matters</b>; pushing your opponent to 5 games earns you half the points of the title itself, but dropping in 3 games earns you only one quarter. Points are also awarded for making semifinals or quarterfinals at Worlds (1/8 and 1/16, respectively). At home, a year's worth of domestic titles is worth 1/3, plus up to 1/2 for MVP awards and up to 1/4 for All-Pro selections. In years before those awards existed, title winners and finalists get stand-in credit instead. </p>
   <p class="lede"><b>In weaker regions, domestic achievements matter less, but international achievements matter more.</b> Domestic points are scaled by how strong the league was that year, using a region Elo built from international games. In return, players from weaker leagues earn a little extra for international results: points taken off their league's domestic ceiling in one year are refunded on the international stage the year after. For example, a domestic title won in 2026 by a Western team was worth about 30% less, but a Worlds title won in 2027 by a Western team would be worth about 12% more. <b>The total opportunity to score points remains equal across regions</b>, with at most one year of lag.</p>
   <p class="lede">Full rules can be seen <a href="#rules" id="rules-link">here</a>.</p>
+  <p class="lede"><b>Disagree with the weights? Assign your own <a href="#custom-group">here</a>.</b></p>
 </header>
 <nav class="toc" aria-label="Sections"><div class="in">
   <a href="#best-group">The best ever</a>
-  <a href="#custom-group">Build your own</a>
   <a href="#flavors-group">Other forms of greatness</a>
   <a href="#whatifs-group">What ifs</a>
   <a href="#goatruns-group">Greatest achievements</a>
   <a href="#teams-card">Greatest teams</a>
+  <a href="#custom-group">Build your own</a>
   <a href="#appendix">Appendix</a>
 </div></nav>
 <main class="lp">
@@ -349,54 +350,6 @@
           </tr>
         </thead>
         <tbody data-draw="detail"></tbody>
-      </table>
-    </div>
-    </div>
-  </section>
-
-  <section class="card group" id="custom-group">
-    <h2 class="section-title">Build your own rankings</h2>
-    <p class="sub">Disagree with the weights? Set your own and watch the all-time rankings change. A Worlds title is always worth 1 point; everything else is measured against it. Runner-up, semifinal and quarterfinal finishes keep their share of each title. The "a year's" values are what a player earns for sweeping that award for a whole year: winning every domestic title, being MVP of every split, or making the All-Pro team in every split. A single split earns its share (half, in a two-split year).</p>
-    <div class="knobs">
-      <label class="knob"><span class="kl">MSI title</span><input type="number" data-knob="msi" value="0.333" min="0" step="0.01" inputmode="decimal"><span class="kh">Default 1/3</span></label>
-      <label class="knob"><span class="kl">First Stand title</span><input type="number" data-knob="fs" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Default 1/4</span></label>
-      <label class="knob"><span class="kl">Finals MVP bonus (%)</span><input type="number" data-knob="fmvp" value="25" min="0" step="1" inputmode="decimal"><span class="kh">Share of the title, default 25%</span></label>
-      <label class="knob"><span class="kl">A year's domestic titles</span><input type="number" data-knob="titles" value="0.333" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who wins every domestic title in a year; one split's title earns its share. Default 1/3</span></label>
-      <label class="knob"><span class="kl">A year's season MVPs</span><input type="number" data-knob="mvp" value="0.5" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who is MVP of every split in a year; one split's MVP earns its share. Default 1/2</span></label>
-      <label class="knob"><span class="kl">A year's 1st-team All-Pros</span><input type="number" data-knob="ap1" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 1st-team All-Pro in every split of a year; one split earns its share. Default 1/4</span></label>
-      <label class="knob"><span class="kl">A year's 2nd-team All-Pros</span><input type="number" data-knob="ap2" value="0.125" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 2nd-team All-Pro in every split of a year; one split earns its share. Default 1/8</span></label>
-    </div>
-    <div class="regionknob">
-      <div class="rk-head"><span class="kl">Region strength</span><span class="rk-val" data-draw="custom-region-label"></span></div>
-      <input type="range" data-knob="e" min="0" max="1" step="0.05" value="0.5" aria-label="Region strength weighting">
-      <div class="rk-scale"><span>Ignored</span><span>Default (√)</span><span>Weighted heavily (no √)</span></div>
-      <p class="note" data-draw="custom-region-note"></p>
-    </div>
-    <div class="knob-actions"><button type="button" class="btn" id="custom-reset">Reset to defaults</button><span class="note" data-draw="custom-summary"></span></div>
-
-    <div class="gsub" id="custom-top-card">
-    <h3 class="gh">Your top 30</h3>
-    <p class="sub">Same colors as the first chart. ▲ and ▼ show how many places a player moved from the default ranking. Hover or tap a segment for the count and points.</p>
-    <div class="cfilters" data-f="custom"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
-    <div class="chartbox dash-skeleton" data-draw="customchart" style="min-height: 746px"></div>
-    </div>
-    <div class="gsub" id="custom-roles-card">
-    <h3 class="gh">Your top 10 in each role</h3>
-    <div class="cfilters" data-f="customroles"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
-    <div class="roles">
-      <div><h3>Top</h3><div class="chartbox dash-skeleton" data-draw="customrole-Top"></div></div><div><h3>Jungle</h3><div class="chartbox dash-skeleton" data-draw="customrole-Jungle"></div></div><div><h3>Mid</h3><div class="chartbox dash-skeleton" data-draw="customrole-Mid"></div></div><div><h3>Bot</h3><div class="chartbox dash-skeleton" data-draw="customrole-Bot"></div></div><div><h3>Support</h3><div class="chartbox dash-skeleton" data-draw="customrole-Support"></div></div>
-    </div>
-    </div>
-    <div class="gsub" id="custom-lookup-card">
-    <h3 class="gh">Player lookup, with your weights</h3>
-    <div class="lookup">
-      <input id="custom-who" list="who-list" aria-label="Player name" placeholder="Player name" autocomplete="off" value="Faker">
-    </div>
-    <div class="facts" data-draw="custom-facts"></div>
-    <div class="tablewrap">
-      <table aria-label="Achievements for the selected player, with your weights">
-        <thead><tr><th class="l">Year</th><th class="l">Achievement</th><th class="l">Source</th><th>Points</th><th>Default</th></tr></thead>
-        <tbody data-draw="custom-detail"></tbody>
       </table>
     </div>
     </div>
@@ -549,6 +502,54 @@
     <p class="sub">Organizations ranked by team results: international finishes and domestic titles. Top 20.</p>
     <details class="more"><summary>Details</summary><p>Team results only, each counted once per team: Worlds, MSI and First Stand finishes and domestic titles (after the region-strength multiplier). Individual awards, award credit and All-Pro stand-ins are left out. Renamed organizations are combined as in the section above. Top 20.</p></details>
     <div class="chartbox dash-skeleton" data-draw="chartorgs" style="min-height: 506px"></div>
+  </section>
+
+  <section class="card group" id="custom-group">
+    <h2 class="section-title">Build your own rankings</h2>
+    <p class="sub">Disagree with the weights? Set your own and watch the all-time rankings change. A Worlds title is always worth 1 point; everything else is measured against it. Runner-up, semifinal and quarterfinal finishes keep their share of each title. The "a year's" values are what a player earns for sweeping that award for a whole year: winning every domestic title, being MVP of every split, or making the All-Pro team in every split. A single split earns its share (half, in a two-split year).</p>
+    <div class="knobs">
+      <label class="knob"><span class="kl">MSI title</span><input type="number" data-knob="msi" value="0.333" min="0" step="0.01" inputmode="decimal"><span class="kh">Default 1/3</span></label>
+      <label class="knob"><span class="kl">First Stand title</span><input type="number" data-knob="fs" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Default 1/4</span></label>
+      <label class="knob"><span class="kl">Finals MVP bonus (%)</span><input type="number" data-knob="fmvp" value="25" min="0" step="1" inputmode="decimal"><span class="kh">Share of the title, default 25%</span></label>
+      <label class="knob"><span class="kl">A year's domestic titles</span><input type="number" data-knob="titles" value="0.333" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who wins every domestic title in a year; one split's title earns its share. Default 1/3</span></label>
+      <label class="knob"><span class="kl">A year's season MVPs</span><input type="number" data-knob="mvp" value="0.5" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who is MVP of every split in a year; one split's MVP earns its share. Default 1/2</span></label>
+      <label class="knob"><span class="kl">A year's 1st-team All-Pros</span><input type="number" data-knob="ap1" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 1st-team All-Pro in every split of a year; one split earns its share. Default 1/4</span></label>
+      <label class="knob"><span class="kl">A year's 2nd-team All-Pros</span><input type="number" data-knob="ap2" value="0.125" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 2nd-team All-Pro in every split of a year; one split earns its share. Default 1/8</span></label>
+    </div>
+    <div class="regionknob">
+      <div class="rk-head"><span class="kl">Region strength</span><span class="rk-val" data-draw="custom-region-label"></span></div>
+      <input type="range" data-knob="e" min="0" max="1" step="0.05" value="0.5" aria-label="Region strength weighting">
+      <div class="rk-scale"><span>Ignored</span><span>Default (√)</span><span>Weighted heavily (no √)</span></div>
+      <p class="note" data-draw="custom-region-note"></p>
+    </div>
+    <div class="knob-actions"><button type="button" class="btn" id="custom-reset">Reset to defaults</button><span class="note" data-draw="custom-summary"></span></div>
+
+    <div class="gsub" id="custom-top-card">
+    <h3 class="gh">Your top 30</h3>
+    <p class="sub">Same colors as the first chart. ▲ and ▼ show how many places a player moved from the default ranking. Hover or tap a segment for the count and points.</p>
+    <div class="cfilters" data-f="custom"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
+    <div class="chartbox dash-skeleton" data-draw="customchart" style="min-height: 746px"></div>
+    </div>
+    <div class="gsub" id="custom-roles-card">
+    <h3 class="gh">Your top 10 in each role</h3>
+    <div class="cfilters" data-f="customroles"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
+    <div class="roles">
+      <div><h3>Top</h3><div class="chartbox dash-skeleton" data-draw="customrole-Top"></div></div><div><h3>Jungle</h3><div class="chartbox dash-skeleton" data-draw="customrole-Jungle"></div></div><div><h3>Mid</h3><div class="chartbox dash-skeleton" data-draw="customrole-Mid"></div></div><div><h3>Bot</h3><div class="chartbox dash-skeleton" data-draw="customrole-Bot"></div></div><div><h3>Support</h3><div class="chartbox dash-skeleton" data-draw="customrole-Support"></div></div>
+    </div>
+    </div>
+    <div class="gsub" id="custom-lookup-card">
+    <h3 class="gh">Player lookup, with your weights</h3>
+    <div class="lookup">
+      <input id="custom-who" list="who-list" aria-label="Player name" placeholder="Player name" autocomplete="off" value="Faker">
+    </div>
+    <div class="facts" data-draw="custom-facts"></div>
+    <div class="tablewrap">
+      <table aria-label="Achievements for the selected player, with your weights">
+        <thead><tr><th class="l">Year</th><th class="l">Achievement</th><th class="l">Source</th><th>Points</th><th>Default</th></tr></thead>
+        <tbody data-draw="custom-detail"></tbody>
+      </table>
+    </div>
+    </div>
   </section>
 
   <section class="card group" id="appendix">
