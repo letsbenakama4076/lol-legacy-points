@@ -167,6 +167,25 @@
   .lp ul.changelog li { font-size: var(--cds-font-size-body); line-height: 1.55; padding: 10px 0; border-top: 1px solid var(--color-border-line); display: flex; gap: 16px; }
   .lp ul.changelog li:first-child { border-top: none; }
   .lp ul.changelog .when { flex: none; width: 96px; font-size: var(--cds-font-size-caption); font-weight: 600; color: var(--color-fg-muted); padding-top: 2px; }
+  .lp .knobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .lp .knob { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--page-bg); border-radius: 12px; }
+  .lp .kl { font-size: .8rem; font-weight: 600; color: var(--color-fg); }
+  .lp .kh { font-size: .72rem; line-height: 1.35; min-height: 4.05em; color: var(--color-fg-muted); }
+  .lp .knob input { font: inherit; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: 7px 12px; border: 1px solid var(--color-border-line); border-radius: 10px; background: var(--color-panel); color: var(--color-fg); width: 100%; }
+  .lp .knob input { margin-top: auto; }
+  .lp .knob input.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .lp .regionknob { padding: 14px 16px; background: var(--page-bg); border-radius: 12px; margin: 0 0 16px; }
+  .lp .rk-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .lp .rk-val { font-size: .85rem; font-weight: 600; color: var(--accent); }
+  .lp .regionknob input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: var(--accent); }
+  .lp .rk-scale { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: .72rem; color: var(--color-fg-muted); }
+  .lp .rk-scale span:nth-child(2) { text-align: center; }
+  .lp .rk-scale span:nth-child(3) { text-align: right; }
+  .lp .knob-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 8px; }
+  .lp .knob-actions .note { margin: 0; }
+  .lp .btn { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  .lp .btn:hover { border-color: var(--cds-text-secondary); }
+  .lp #custom-group .knob-actions + .gsub { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--color-border-line); }
   @media (max-width: 700px) {
     .lp .split2, .lp .roles { grid-template-columns: minmax(0, 1fr); }
     .hero { padding: 36px 16px 4px; }
@@ -176,6 +195,11 @@
     .lp .group .gsub + .gsub { margin-top: 28px; padding-top: 26px; }
     .lp .chartbox text, .lp .split2 text { font-size: 11px; }
     .lp .callout { padding: 10px 12px; }
+    .lp .knobs { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lp .knob { padding: 10px; gap: 4px; }
+    .lp .knob .kl { font-size: .75rem; }
+    .lp .knob .kh { display: none; }
+    .lp .knob input { font-size: .95rem; padding: 6px 10px; }
   }
 </style>
 </head>
@@ -190,6 +214,7 @@
 </header>
 <nav class="toc" aria-label="Sections"><div class="in">
   <a href="#best-group">The best ever</a>
+  <a href="#custom-group">Build your own</a>
   <a href="#flavors-group">Other forms of greatness</a>
   <a href="#whatifs-group">What ifs</a>
   <a href="#goatruns-group">Greatest achievements</a>
@@ -329,6 +354,54 @@
     </div>
   </section>
 
+  <section class="card group" id="custom-group">
+    <h2 class="section-title">Build your own rankings</h2>
+    <p class="sub">Disagree with the weights? Set your own and watch the all-time rankings change. A Worlds title is always worth 1 point; everything else is measured against it. Runner-up, semifinal and quarterfinal finishes keep their share of each title. The "a year's" values are what a player earns for sweeping that award for a whole year: winning every domestic title, being MVP of every split, or making the All-Pro team in every split. A single split earns its share (half, in a two-split year).</p>
+    <div class="knobs">
+      <label class="knob"><span class="kl">MSI title</span><input type="number" data-knob="msi" value="0.333" min="0" step="0.01" inputmode="decimal"><span class="kh">Default 1/3</span></label>
+      <label class="knob"><span class="kl">First Stand title</span><input type="number" data-knob="fs" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Default 1/4</span></label>
+      <label class="knob"><span class="kl">Finals MVP bonus (%)</span><input type="number" data-knob="fmvp" value="25" min="0" step="1" inputmode="decimal"><span class="kh">Share of the title, default 25%</span></label>
+      <label class="knob"><span class="kl">A year's domestic titles</span><input type="number" data-knob="titles" value="0.333" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who wins every domestic title in a year; one split's title earns its share. Default 1/3</span></label>
+      <label class="knob"><span class="kl">A year's season MVPs</span><input type="number" data-knob="mvp" value="0.5" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who is MVP of every split in a year; one split's MVP earns its share. Default 1/2</span></label>
+      <label class="knob"><span class="kl">A year's 1st-team All-Pros</span><input type="number" data-knob="ap1" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 1st-team All-Pro in every split of a year; one split earns its share. Default 1/4</span></label>
+      <label class="knob"><span class="kl">A year's 2nd-team All-Pros</span><input type="number" data-knob="ap2" value="0.125" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 2nd-team All-Pro in every split of a year; one split earns its share. Default 1/8</span></label>
+    </div>
+    <div class="regionknob">
+      <div class="rk-head"><span class="kl">Region strength</span><span class="rk-val" data-draw="custom-region-label"></span></div>
+      <input type="range" data-knob="e" min="0" max="1" step="0.05" value="0.5" aria-label="Region strength weighting">
+      <div class="rk-scale"><span>Ignored</span><span>Default (√)</span><span>Weighted heavily (no √)</span></div>
+      <p class="note" data-draw="custom-region-note"></p>
+    </div>
+    <div class="knob-actions"><button type="button" class="btn" id="custom-reset">Reset to defaults</button><span class="note" data-draw="custom-summary"></span></div>
+
+    <div class="gsub" id="custom-top-card">
+    <h3 class="gh">Your top 30</h3>
+    <p class="sub">Same colors as the first chart. ▲ and ▼ show how many places a player moved from the default ranking. Hover or tap a segment for the count and points.</p>
+    <div class="cfilters" data-f="custom"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
+    <div class="chartbox dash-skeleton" data-draw="customchart" style="min-height: 746px"></div>
+    </div>
+    <div class="gsub" id="custom-roles-card">
+    <h3 class="gh">Your top 10 in each role</h3>
+    <div class="cfilters" data-f="customroles"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
+    <div class="roles">
+      <div><h3>Top</h3><div class="chartbox dash-skeleton" data-draw="customrole-Top"></div></div><div><h3>Jungle</h3><div class="chartbox dash-skeleton" data-draw="customrole-Jungle"></div></div><div><h3>Mid</h3><div class="chartbox dash-skeleton" data-draw="customrole-Mid"></div></div><div><h3>Bot</h3><div class="chartbox dash-skeleton" data-draw="customrole-Bot"></div></div><div><h3>Support</h3><div class="chartbox dash-skeleton" data-draw="customrole-Support"></div></div>
+    </div>
+    </div>
+    <div class="gsub" id="custom-lookup-card">
+    <h3 class="gh">Player lookup, with your weights</h3>
+    <div class="lookup">
+      <input id="custom-who" list="who-list" aria-label="Player name" placeholder="Player name" autocomplete="off" value="Faker">
+    </div>
+    <div class="facts" data-draw="custom-facts"></div>
+    <div class="tablewrap">
+      <table aria-label="Achievements for the selected player, with your weights">
+        <thead><tr><th class="l">Year</th><th class="l">Achievement</th><th class="l">Source</th><th>Points</th><th>Default</th></tr></thead>
+        <tbody data-draw="custom-detail"></tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
   <section class="card group" id="flavors-group">
     <h2 class="section-title">Other forms of greatness</h2>
     <div class="gsub" id="dom-card">
@@ -371,15 +444,6 @@
 
   <section class="card group" id="whatifs-group">
     <h2 class="section-title">What ifs</h2>
-    <div class="gsub" id="nosqrt-card">
-    <h3 class="gh">Hypothetical: What if region strength was weighted more heavily?</h3>
-    <p class="sub">Region-strength weights without the square root, so weaker leagues' domestic results count for less (and their international results earn back more). Grey dot: actual score. Blue dot: what-if score.</p>
-    <details class="more"><summary>Details</summary><p>Domestic titles, MVPs and All-Pro picks are weighted by min(1, 2 × P) instead of √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league. A league that's a coin flip against the best still counts in full, but the LCS's 2026 weight, for example, drops from 0.68 to 0.46. The underdog refund on international results grows to match, so each region's total opportunity to score stays equal. Every result stays as it happened. Top 20 by what-if score; use the region filter to see each league.</p></details>
-    <p class="callout"><b>The West takes the biggest hit.</b> Caps falls from 9th to 14th, and Bjergsen from 51st to 76th. CoreJJ's LCS career drops to 0.95 points, just below his Worlds title (1.00). The top 8 doesn't change.</p>
-    <p class="callout">It does flip the closest GOAT race: <b>Bin (4.64) edges past Zeus (4.63) as the top-laner GOAT.</b> The LPL was rated weaker in 2025, so BLG's 2026 Worlds title earns a bigger underdog refund.</p>
-    <div class="cfilters" data-f="nosqrt"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
-    <div class="chartbox dash-skeleton" data-draw="chartnosqrt" style="min-height: 506px"></div>
-    </div>
     <div class="gsub" id="noworlds-card">
     <h3 class="gh">Hypothetical: What if Worlds didn't exist?</h3>
     <p class="sub">Every Worlds result removed; everything else kept. Grey dot: actual score. Blue dot: without Worlds.</p>

@@ -851,8 +851,6 @@ LP.whatifChart = (el, d, aria) => {
   });
 };
 LP.draw('chartnoworlds', 'noworlds', (el) => LP.whatifChart(el, dash.data('noworlds'), 'Actual and no-Worlds legacy points for the top 20 players if Worlds did not exist'));
-LP.FDRAWS.nosqrt = ['chartnosqrt'];
-LP.draw('chartnosqrt', 'nosqrt', (el) => LP.whatifChart(el, dash.data('whatif_nosqrt'), 'Actual and what-if legacy points for the top 20 players if region strength weights had no square root'));
 LP.draw('chartwhatif', 'whatif', (el) => LP.whatifChart(el, dash.data('whatif'), 'Actual and what-if legacy points for the top 20 players if Faker had lost every Worlds final'));
 
 // Swapped finals (G2 2019, Gen.G 2026): only the ten finalists change, so show each of them, actual vs what-if.
@@ -1148,6 +1146,167 @@ dash.draw('detail', (tb) => {
       const add = (txt, cls) => { const td = tr.insertCell(); td.textContent = txt; if (cls) td.className = cls; };
       add(r.Year, 'l'); add(r.Achievement, 'l'); add(r.Category, 'l'); add(d3.format('.3f')(+r.Points));
     });
+});
+
+// Build your own rankings: every achievement is stored as a "unit" of one knob (MSI title, a year's domestic titles,
+// ...). Points = unit x knob x region weight (domestic) or underdog refund (international). Region weight =
+// min(1, 2P)^e, where e = 0 ignores region strength, 0.5 is the default (square root) and 1 drops the square root.
+LP.KNOB_DEFAULTS = { msi: 1 / 3, fs: 1 / 4, fmvp: 25, titles: 1 / 3, mvp: 1 / 2, ap1: 1 / 4, ap2: 1 / 8, e: 0.5 };
+LP.knobs = Object.assign({}, LP.KNOB_DEFAULTS);
+LP.MAJORS = new Set(['LCK', 'LPL', 'LEC', 'LCS']);
+LP.cw = (L, Y) => {
+  const d = dash.data('custom');
+  if (!LP.MAJORS.has(L) || d.status !== 'ok') return 1;
+  const b = d.data.base[`${L} ${Y}`];
+  return b == null ? 1 : Math.pow(b, LP.knobs.e);
+};
+LP.crefund = (L, Y) => {
+  const d = dash.data('custom'), K = LP.knobs;
+  if (!LP.MAJORS.has(L) || K.e === 0 || d.status !== 'ok' || d.data.base[`${L} ${Y - 1}`] == null) return 1;
+  const f = K.fmvp / 100, dom = K.titles + K.mvp;
+  const intl = 1 + (Y >= 2014 ? f : 0) + (Y >= 2015 && Y !== 2020 ? K.msi * (1 + f) : 0) + (Y >= 2025 ? K.fs * (1 + f) : 0);
+  return 1 + dom * (1 - LP.cw(L, Y - 1)) / intl;
+};
+LP.cvalue = (r) => {
+  const K = LP.knobs, f = K.fmvp / 100;
+  const knob = { worlds: 1, msi: K.msi, fs: K.fs, worlds_mvp: f, msi_mvp: K.msi * f, fs_mvp: K.fs * f, titles: K.titles, mvp: K.mvp, ap1: K.ap1, ap2: K.ap2 }[r.K];
+  const dom = r.K === 'titles' || r.K === 'mvp' || r.K === 'ap1' || r.K === 'ap2';
+  return r.U * knob * (dom ? LP.cw(r.L, r.Y) : LP.crefund(r.L, r.Y));
+};
+LP.cache = null;
+LP.custom = () => {
+  const d = dash.data('custom'), br = dash.data('breakdown');
+  if (d.status !== 'ok') return d;
+  if (br.status !== 'ok') return br;
+  const key = JSON.stringify(LP.knobs);
+  if (LP.cache && LP.cache.key === key) return LP.cache.res;
+  const info = new Map(br.data.map((r) => [r.Player, r]));
+  const agg = new Map(), detail = [];
+  d.data.rows.forEach((r) => {
+    const v = LP.cvalue(r);
+    detail.push(Object.assign({ V: v }, r));
+    let a = agg.get(r.P);
+    if (!a) {
+      const p = info.get(r.P) || {};
+      a = { Player: r.P, Region: p.Region || '', Side: p.Side || '', Role: p.Role || '', Years: p.Years, Total: 0, Default: +p.Total || 0, 'Default rank': +p.Rank || null };
+      LP.CATS.forEach((c) => { a[c + ' (count)'] = 0; a[c + ' (pts)'] = 0; });
+      agg.set(r.P, a);
+    }
+    a[r.C + ' (count)'] += 1; a[r.C + ' (pts)'] += v; a.Total += v;
+  });
+  const rows = Array.from(agg.values()).sort((a, b) => b.Total - a.Total || a.Player.localeCompare(b.Player));
+  rows.forEach((r, i) => { r.Rank = i + 1; });
+  const res = { status: 'ok', data: rows, detail };
+  LP.cache = { key, res };
+  return res;
+};
+LP.CUSTOM_DRAWS = ['customchart', 'customrole-Top', 'customrole-Jungle', 'customrole-Mid', 'customrole-Bot', 'customrole-Support',
+  'custom-facts', 'custom-detail', 'custom-region-label', 'custom-region-note', 'custom-summary'];
+LP.FDRAWS.custom = ['customchart'];
+LP.FDRAWS.customroles = ['customrole-Top', 'customrole-Jungle', 'customrole-Mid', 'customrole-Bot', 'customrole-Support'];
+LP.redrawCustom = () => LP.CUSTOM_DRAWS.forEach((n) => dash.draw(n));
+LP.isDefault = (k) => Math.abs(LP.knobs[k] - LP.KNOB_DEFAULTS[k]) < 0.0005 * Math.max(1, LP.KNOB_DEFAULTS[k]);
+document.querySelectorAll('[data-knob]').forEach((inp) => {
+  const k = inp.getAttribute('data-knob');
+  const upd = () => {
+    const v = parseFloat(inp.value);
+    if (!Number.isFinite(v) || v < 0) return;
+    // the inputs show rounded defaults (0.333): treat those as the exact default
+    LP.knobs[k] = Math.abs(v - LP.KNOB_DEFAULTS[k]) < 0.0006 * Math.max(1, LP.KNOB_DEFAULTS[k]) ? LP.KNOB_DEFAULTS[k] : v;
+    inp.classList.toggle('changed', inp.type !== 'range' && !LP.isDefault(k));
+    LP.redrawCustom();
+  };
+  inp.addEventListener('input', upd);
+  inp.addEventListener('change', upd);
+});
+document.querySelectorAll('#custom-reset').forEach((btn) => btn.addEventListener('click', () => {
+  LP.knobs = Object.assign({}, LP.KNOB_DEFAULTS);
+  document.querySelectorAll('[data-knob]').forEach((inp) => {
+    const k = inp.getAttribute('data-knob'), v = LP.KNOB_DEFAULTS[k];
+    inp.value = k === 'fmvp' ? String(v) : k === 'e' ? '0.5' : String(Math.round(v * 1000) / 1000);
+    inp.classList.remove('changed');
+  });
+  LP.redrawCustom();
+}));
+dash.draw('custom-region-label', (el) => {
+  const e = LP.knobs.e;
+  const name = e === 0 ? 'ignored' : Math.abs(e - 0.5) < 1e-9 ? 'default (square root)' : Math.abs(e - 1) < 1e-9 ? 'weighted heavily (no square root)' : e < 0.5 ? 'softer than default' : 'stricter than default';
+  el.textContent = `Exponent ${e.toFixed(2)}: ${name}`;
+});
+dash.draw('custom-region-note', (el) => {
+  if (dash.data('custom').status !== 'ok') return;
+  const e = LP.knobs.e;
+  if (e === 0) { el.textContent = 'Every league counts in full, and there is no underdog refund on international results.'; return; }
+  el.textContent = `Domestic weight = min(1, 2 × P)^${e.toFixed(2)}, where P is the league's chance of beating that year's top-rated league. For example, the LCS's 2025 domestic results count ×${LP.cw('LCS', 2025).toFixed(2)} and the LEC's ×${LP.cw('LEC', 2025).toFixed(2)}; in return, their 2026 international results earn ×${LP.crefund('LCS', 2026).toFixed(2)} and ×${LP.crefund('LEC', 2026).toFixed(2)}.`;
+});
+dash.draw('custom-summary', (el) => {
+  const c = LP.custom();
+  if (c.status !== 'ok') return;
+  const changed = Object.keys(LP.KNOB_DEFAULTS).some((k) => !LP.isDefault(k));
+  if (!changed) { el.textContent = 'Showing the default weights.'; return; }
+  const moved = c.data.slice(0, 30).filter((r) => r['Default rank'] !== r.Rank).length;
+  const top = c.data[0];
+  el.textContent = `#1: ${top.Player} (${LP.fmt(top.Total)}). ${moved} of your top 30 sit at a different rank than by default.`;
+});
+// Label each bar with how far the player moved from the default ranking (within the filters shown).
+LP.withMoves = (c, n) => {
+  if (c.status !== 'ok') return c;
+  const shown = LP.byRole(c.data);
+  const defRank = new Map(shown.slice().sort((a, b) => b.Default - a.Default || a.Player.localeCompare(b.Player)).map((r, i) => [r.Player, i + 1]));
+  return { status: 'ok', data: shown.map((r, i) => {
+    const mv = defRank.get(r.Player) - (i + 1);
+    return Object.assign({}, r, { Player: mv ? `${r.Player} ${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}` : r.Player });
+  }) };
+};
+LP.draw('customchart', 'custom', (el) => LP.stacked(el, LP.withMoves(LP.custom()), (a, b) => b.Total - a.Total || a.Player.localeCompare(b.Player),
+  'Stacked bars of the top 30 players by legacy points with your weights', 30));
+['Top', 'Jungle', 'Mid', 'Bot', 'Support'].forEach((R) => {
+  LP.draw('customrole-' + R, 'customroles', (el) => {
+    LP.role = R;
+    LP.stacked(el, LP.withMoves(LP.custom()), (a, b) => b.Total - a.Total || a.Player.localeCompare(b.Player),
+      `Stacked bars of the top 10 ${R.toLowerCase()} players with your weights`, 10);
+  });
+});
+LP.customWho = 'Faker';
+document.querySelectorAll('#custom-who').forEach((inp) => {
+  const pick = () => {
+    const v = inp.value.trim().toLowerCase();
+    const hit = LP.rows().find((r) => r.Player.toLowerCase() === v);
+    if (hit) { LP.customWho = hit.Player; dash.draw('custom-facts'); dash.draw('custom-detail'); }
+  };
+  inp.addEventListener('change', pick);
+  inp.addEventListener('input', pick);
+});
+dash.draw('custom-facts', (el) => {
+  const c = LP.custom();
+  el.replaceChildren();
+  if (c.status !== 'ok') return;
+  const r = c.data.find((x) => x.Player === LP.customWho);
+  if (!r) return;
+  const roleRank = c.data.filter((x) => x.Role === r.Role && x.Total > r.Total).length + 1;
+  const arrow = (a, b) => (a === b ? `#${b}` : `#${b} (was #${a})`);
+  const dRole = LP.rows().filter((x) => x.Role === r.Role && +x.Total > r.Default).length + 1;
+  LP.factList(el, [
+    ['Your total', `${LP.fmt(r.Total)} (default ${LP.fmt(r.Default)})`],
+    ['Overall rank', arrow(r['Default rank'], r.Rank)],
+    [`Rank among ${String(r.Role).toLowerCase()} players`, arrow(dRole, roleRank)],
+    ['Region', r.Region]
+  ]);
+});
+dash.draw('custom-detail', (tb) => {
+  const c = LP.custom();
+  tb.replaceChildren();
+  if (c.status !== 'ok') return;
+  const def = new Map();
+  const det = dash.data('detail');
+  if (det.status === 'ok') det.data.forEach((r) => { if (r.Player === LP.customWho) def.set(r.Year + '|' + r.Achievement, +r.Points); });
+  c.detail.filter((r) => r.P === LP.customWho).sort((a, b) => (b.Y - a.Y) || (b.V - a.V)).forEach((r) => {
+    const tr = tb.insertRow();
+    const add = (txt, cls) => { const td = tr.insertCell(); td.textContent = txt; if (cls) td.className = cls; };
+    add(r.Y, 'l'); add(r.A, 'l'); add(r.C, 'l'); add(d3.format('.3f')(r.V), 'tot');
+    const dv = def.get(r.Y + '|' + r.A);
+    add(dv == null ? '—' : d3.format('.3f')(dv), 'zero');
+  });
 });
 
 // Highlight the section in view in the sticky navigation: the last section whose top has passed just under the bar.
