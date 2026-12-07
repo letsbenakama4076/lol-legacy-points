@@ -1156,6 +1156,7 @@ dash.draw('detail', (tb) => {
   const update = () => {
     let k = -1;
     secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= 90) k = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1;  // at the bottom: the last section
     if (k === cur) return;
     cur = k;
     links.forEach((a, i) => a.classList.toggle('on', i === k));
