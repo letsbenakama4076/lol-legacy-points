@@ -1150,19 +1150,19 @@ dash.draw('detail', (tb) => {
 
 // Build your own rankings: every achievement is stored as a "unit" of one knob (MSI title, a year's domestic titles,
 // ...). Points = unit x knob x region weight (domestic) or underdog refund (international). Region weight =
-// min(1, 2P)^e, where e = 0 ignores region strength, 0.5 is the default (square root) and 1 drops the square root.
-LP.KNOB_DEFAULTS = { msi: 1 / 3, fs: 1 / 4, fmvp: 25, titles: 1 / 3, mvp: 1 / 2, ap1: 1 / 4, ap2: 1 / 8, e: 0.5 };
+// min(1, 2P), where P is the league's chance of beating that year's top-rated league.
+LP.KNOB_DEFAULTS = { msi: 1 / 3, fs: 1 / 4, fmvp: 25, titles: 1 / 3, mvp: 1 / 2, ap1: 1 / 4, ap2: 1 / 8 };
 LP.knobs = Object.assign({}, LP.KNOB_DEFAULTS);
 LP.MAJORS = new Set(['LCK', 'LPL', 'LEC', 'LCS']);
 LP.cw = (L, Y) => {
   const d = dash.data('custom');
   if (!LP.MAJORS.has(L) || d.status !== 'ok') return 1;
   const b = d.data.base[`${L} ${Y}`];
-  return b == null ? 1 : Math.pow(b, LP.knobs.e);
+  return b == null ? 1 : b;
 };
 LP.crefund = (L, Y) => {
   const d = dash.data('custom'), K = LP.knobs;
-  if (!LP.MAJORS.has(L) || K.e === 0 || d.status !== 'ok' || d.data.base[`${L} ${Y - 1}`] == null) return 1;
+  if (!LP.MAJORS.has(L) || d.status !== 'ok' || d.data.base[`${L} ${Y - 1}`] == null) return 1;
   const f = K.fmvp / 100, dom = K.titles + K.mvp;
   const intl = 1 + (Y >= 2014 ? f : 0) + (Y >= 2015 && Y !== 2020 ? K.msi * (1 + f) : 0) + (Y >= 2025 ? K.fs * (1 + f) : 0);
   return 1 + dom * (1 - LP.cw(L, Y - 1)) / intl;
@@ -1201,7 +1201,7 @@ LP.custom = () => {
   return res;
 };
 LP.CUSTOM_DRAWS = ['customchart', 'customrole-Top', 'customrole-Jungle', 'customrole-Mid', 'customrole-Bot', 'customrole-Support',
-  'custom-facts', 'custom-detail', 'custom-region-label', 'custom-region-note', 'custom-summary'];
+  'custom-facts', 'custom-detail', 'custom-summary'];
 LP.FDRAWS.custom = ['customchart'];
 LP.FDRAWS.customroles = ['customrole-Top', 'customrole-Jungle', 'customrole-Mid', 'customrole-Bot', 'customrole-Support'];
 LP.redrawCustom = () => LP.CUSTOM_DRAWS.forEach((n) => dash.draw(n));
@@ -1213,7 +1213,7 @@ document.querySelectorAll('[data-knob]').forEach((inp) => {
     if (!Number.isFinite(v) || v < 0) return;
     // the inputs show rounded defaults (0.333): treat those as the exact default
     LP.knobs[k] = Math.abs(v - LP.KNOB_DEFAULTS[k]) < 0.0006 * Math.max(1, LP.KNOB_DEFAULTS[k]) ? LP.KNOB_DEFAULTS[k] : v;
-    inp.classList.toggle('changed', inp.type !== 'range' && !LP.isDefault(k));
+    inp.classList.toggle('changed', !LP.isDefault(k));
     LP.redrawCustom();
   };
   inp.addEventListener('input', upd);
@@ -1223,22 +1223,11 @@ document.querySelectorAll('#custom-reset').forEach((btn) => btn.addEventListener
   LP.knobs = Object.assign({}, LP.KNOB_DEFAULTS);
   document.querySelectorAll('[data-knob]').forEach((inp) => {
     const k = inp.getAttribute('data-knob'), v = LP.KNOB_DEFAULTS[k];
-    inp.value = k === 'fmvp' ? String(v) : k === 'e' ? '0.5' : String(Math.round(v * 1000) / 1000);
+    inp.value = k === 'fmvp' ? String(v) : String(Math.round(v * 1000) / 1000);
     inp.classList.remove('changed');
   });
   LP.redrawCustom();
 }));
-dash.draw('custom-region-label', (el) => {
-  const e = LP.knobs.e;
-  const name = e === 0 ? 'ignored' : Math.abs(e - 0.5) < 1e-9 ? 'default (square root)' : Math.abs(e - 1) < 1e-9 ? 'weighted heavily (no square root)' : e < 0.5 ? 'softer than default' : 'stricter than default';
-  el.textContent = `Exponent ${e.toFixed(2)}: ${name}`;
-});
-dash.draw('custom-region-note', (el) => {
-  if (dash.data('custom').status !== 'ok') return;
-  const e = LP.knobs.e;
-  if (e === 0) { el.textContent = 'Every league counts in full, and there is no underdog refund on international results.'; return; }
-  el.textContent = `Domestic weight = min(1, 2 × P)^${e.toFixed(2)}, where P is the league's chance of beating that year's top-rated league. For example, the LCS's 2025 domestic results count ×${LP.cw('LCS', 2025).toFixed(2)} and the LEC's ×${LP.cw('LEC', 2025).toFixed(2)}; in return, their 2026 international results earn ×${LP.crefund('LCS', 2026).toFixed(2)} and ×${LP.crefund('LEC', 2026).toFixed(2)}.`;
-});
 dash.draw('custom-summary', (el) => {
   const c = LP.custom();
   if (c.status !== 'ok') return;

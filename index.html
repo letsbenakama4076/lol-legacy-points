@@ -174,13 +174,6 @@
   .lp .knob input { font: inherit; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: 7px 12px; border: 1px solid var(--color-border-line); border-radius: 10px; background: var(--color-panel); color: var(--color-fg); width: 100%; }
   .lp .knob input { margin-top: auto; }
   .lp .knob input.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .lp .regionknob { padding: 14px 16px; background: var(--page-bg); border-radius: 12px; margin: 0 0 16px; }
-  .lp .rk-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .lp .rk-val { font-size: .85rem; font-weight: 600; color: var(--accent); }
-  .lp .regionknob input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: var(--accent); }
-  .lp .rk-scale { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: .72rem; color: var(--color-fg-muted); }
-  .lp .rk-scale span:nth-child(2) { text-align: center; }
-  .lp .rk-scale span:nth-child(3) { text-align: right; }
   .lp .knob-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 8px; }
   .lp .knob-actions .note { margin: 0; }
   .lp .btn { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
@@ -209,7 +202,7 @@
   <h1 id="title">League of Legends <span>legacy points</span></h1>
   <p class="lede" id="intro">League of Legends legacy points are a system for assigning numerical values to a player's achievements over the course of their career. Legacy points can be used to better understand where players should stand in greatest-of-all-time discussions, and contextualize the different ways players have dominated over the years.</p>
   <p class="lede" id="method">Every pro in the LCK, LPL, LEC and LCS from 2013 onwards earns points for what they achieved. A Worlds title is worth 1 point, and everything else is measured against it: MSI 1/3, First Stand 1/4. Finals MVPs add an additional 25% of the given title's value. <b>Losing in the finals at an international counts for something, but the way you lose matters</b>; pushing your opponent to 5 games earns you half the points of the title itself, but dropping in 3 games earns you only one quarter. Points are also awarded for making semifinals or quarterfinals at Worlds (1/8 and 1/16, respectively). At home, a year's worth of domestic titles is worth 1/3, plus up to 1/2 for MVP awards and up to 1/4 for All-Pro selections. In years before those awards existed, title winners and finalists get stand-in credit instead. </p>
-  <p class="lede"><b>In weaker regions, domestic achievements matter less, but international achievements matter more.</b> Domestic points are scaled by how strong the league was that year, using a region Elo built from international games. In return, players from weaker leagues earn a little extra for international results: points taken off their league's domestic ceiling in one year are refunded on the international stage the year after. For example, a domestic title won in 2026 by a Western team was worth about 30% less, but a Worlds title won in 2027 by a Western team would be worth about 12% more. <b>The total opportunity to score points remains equal across regions</b>, with at most one year of lag.</p>
+  <p class="lede"><b>In weaker regions, domestic achievements matter less, but international achievements matter more.</b> Domestic points are scaled by how strong the league was that year, using a region Elo built from international games. In return, players from weaker leagues earn a little extra for international results: points taken off their league's domestic ceiling in one year are refunded on the international stage the year after. For example, a domestic title won in 2026 by a Western team was worth about half as much, but a Worlds title won in 2027 by a Western team would be worth about 20% more. <b>The total opportunity to score points remains equal across regions</b>, with at most one year of lag.</p>
   <p class="lede">Full rules can be seen <a href="#rules" id="rules-link">here</a>.</p>
   <p class="lede"><b>Disagree with the weights? Assign your own <a href="#custom-group">here</a>.</b></p>
 </header>
@@ -230,7 +223,7 @@
       <div>
         <h3 class="gh">The 30 top-scoring players of all time</h3>
         <p class="sub" data-draw="sub-all"></p>
-        <p class="callout">Faker is, unsurprisingly, the GOAT. He sits at 11.68 points, <b>nearly double</b> that of the next closest player (Knight, at 6.01).</p>
+        <p class="callout">Faker is, unsurprisingly, the GOAT. He sits at 11.62 points, <b>nearly double</b> that of the next closest player (Knight, at 6.05).</p>
       </div>
     </div>
     <div class="cfilters" data-f="all"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
@@ -258,7 +251,7 @@
     <h3 class="gh">The top 10 players in each role</h3>
     <p class="sub">The top 10 players in each role, by all-time legacy points.</p>
     <details class="more"><summary>Details</summary><p>All-time legacy points by primary role, split by source with the same colors as above. A player's role is the one they held most often on teams that earned points (Xiaohu is counted as mid).</p></details>
-    <p class="callout"><b>Mid, Support, and Jungle have clear GOATs</b> (Faker, Keria, and Canyon, respectively). In Top, Zeus and Bin are neck-and-neck. In Bot, Ruler holds a small lead over Gumayusi and Viper. The LCK takes the top spot across all five roles.</p>
+    <p class="callout"><b>Mid, Support, and Jungle have clear GOATs</b> (Faker, Keria, and Canyon, respectively). In Top, Bin and Zeus are neck-and-neck, with Bin ahead by a hair. In Bot, Ruler holds a small lead over Gumayusi and Viper. The LCK takes the top spot in every role but Top.</p>
     <div class="cfilters" data-f="roles"><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
     <div class="roles">
       <div><h3>Top</h3><div class="chartbox dash-skeleton" data-draw="role-Top"></div></div>
@@ -284,7 +277,7 @@
     <div class="gsub" id="last5-card">
     <h3 class="gh">The best of the modern era (last 5 years)</h3>
     <p class="sub">Top 20 counting only the last five years. Same colors as above.</p>
-    <p class="callout"><b>Keria takes the top spot with Knight close behind.</b> The rest of the ZOFGK roster follows, then Chovy and Bin.</p>
+    <p class="callout"><b>Knight takes the top spot, just ahead of Keria.</b> The rest of the ZOFGK roster follows, then Chovy and Bin.</p>
     <div class="cfilters" data-f="last5"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select><label class="toggle"><input type="checkbox" data-fk="others" checked disabled> Include achievements from other regions</label></div>
     <div class="chartbox dash-skeleton" data-draw="chart5" style="min-height: 506px"></div>
     </div>
@@ -401,21 +394,21 @@
     <h3 class="gh">Hypothetical: What if Worlds didn't exist?</h3>
     <p class="sub">Every Worlds result removed; everything else kept. Grey dot: actual score. Blue dot: without Worlds.</p>
     <details class="more"><summary>Details</summary><p>Every Worlds result is removed: wins, runner-ups, semifinals, quarterfinals and Finals MVPs. MSI, First Stand, domestic titles, MVPs and All-Pro teams stay as they happened, and so does region strength. Top 20 by what's left. Grey dot: actual score. Blue dot: hypothetical score.</p></details>
-    <p class="callout"><b>People often say that Chovy is the best player in the world, outside of Worlds... and they're right.</b> Without Worlds, Chovy becomes the GOAT at 4.24 points, ahead of Faker at 4.04. Caps jumps from 9th to 3rd, and Peanut, Ming, Kanavi and Xiaohu all crack the top 10.</p>
+    <p class="callout"><b>People often say that Chovy is the best player in the world, outside of Worlds... and they're right.</b> Without Worlds, Chovy becomes the GOAT at 4.13 points, ahead of Faker at 3.97. Caps jumps from 14th to 4th, and Peanut, Ming and Xiaohu all crack the top 10.</p>
     <div class="chartbox dash-skeleton" data-draw="chartnoworlds" style="min-height: 506px"></div>
     </div>
     <div class="gsub" id="g2-card">
     <h3 class="gh">Hypothetical: What if G2 won Worlds 2019?</h3>
     <p class="sub">FunPlus Phoenix swept G2 3–0 in the 2019 final. Here the result is flipped. Grey dot: actual score. Blue dot: what-if score.</p>
     <details class="more"><summary>Details</summary><p>FunPlus Phoenix actually swept G2 3–0 in the 2019 final. Here the finalists swap places: G2 wins and FPX gets runner-up for a 3-game final. Tian's Finals MVP is dropped, since there's no knowing who on G2 would have won it. Everything else stays as it happened, including region strength. Only these ten players change. Grey dot: actual score. Blue dot: what-if score. Ranks are all time.</p></details>
-    <p class="callout"><b>Caps would jump from 9th to 6th all time, passing Chovy.</b> Perkz would climb from 28th to 17th and Mikyx from 30th to 20th. On the FPX side, Tian would fall from 41st to 83rd.</p>
+    <p class="callout"><b>Caps would jump from 14th to 8th all time.</b> Perkz would climb from 34th to 19th and Mikyx from 39th to 24th. On the FPX side, Tian would fall from 41st to 77th.</p>
     <div class="chartbox dash-skeleton" data-draw="chartg2" style="min-height: 286px"></div>
     </div>
     <div class="gsub" id="gen-card">
     <h3 class="gh">Hypothetical: What if Gen.G won Worlds 2026?</h3>
     <p class="sub">Bilibili Gaming beat Gen.G 3–1 in the 2026 final. Here the result is flipped. Grey dot: actual score. Blue dot: what-if score.</p>
     <details class="more"><summary>Details</summary><p>Bilibili Gaming actually beat Gen.G 3–1 in the 2026 final. Here the finalists swap places: Gen.G wins and BLG gets runner-up for a 4-game final. Knight's Finals MVP is dropped, since there's no knowing who on Gen.G would have won it. Everything else stays as it happened, including region strength. Only these ten players change. Grey dot: actual score. Blue dot: what-if score. Ranks are all time.</p></details>
-    <p class="callout"><b>Canyon would jump from 3rd to 2nd all time, and Knight would fall from 2nd to 6th.</b> Ruler would climb from 5th to 3rd, Chovy from 6th to 4th (passing Keria), and Kiin from 23rd to 17th.</p>
+    <p class="callout"><b>Canyon would jump from 3rd to 2nd all time, and Knight would fall from 2nd to 7th.</b> Ruler would climb from 5th to 3rd, Chovy from 6th to 5th, and Kiin from 23rd to 18th.</p>
     <div class="chartbox dash-skeleton" data-draw="chartgen" style="min-height: 286px"></div>
     </div>
     <div class="gsub" id="whatif-card">
@@ -423,7 +416,7 @@
     <p class="sub">Faker's six Worlds final wins turned into losses. Grey dot: actual score. Blue dot: what-if score.</p>
     <details class="more"><summary>Details</summary><p>Faker won six Worlds finals (2013, 2015, 2016, 2023, 2024, 2025). Here the finalists swap places in each: his team gets runner-up (scored by the series length, which stays the same) and the opponent wins. Everything else, including quarterfinals and semifinals, stays as it happened. Those years' Finals MVPs are dropped, since there's no knowing who would have won them. Grey dot: actual score. Blue dot: what-if score.</p></details>
     <div class="facts" data-draw="whatif-facts"></div>
-    <p class="callout">Amusingly, in this alternate universe, <b>Faker still takes the number 1 spot</b> at 7.51 points, ahead of Knight, who would sit second at 6.56 with a win in 2024.</p>
+    <p class="callout">Amusingly, in this alternate universe, <b>Faker still takes the number 1 spot</b> at 7.45 points, ahead of Knight, who would sit second at 6.63 with a win in 2024.</p>
     <p class="callout">An analogy: Michael Jordan is considered by many to be the GOAT of men's basketball, and famously won 6 NBA championships over the course of his career. This would be like taking away all 6 of Jordan's rings... and him <i>still</i> being the GOAT.</p>
     <div class="chartbox dash-skeleton" data-draw="chartwhatif" style="min-height: 506px"></div>
     </div>
@@ -463,7 +456,7 @@
     <div class="gsub" id="bestyear-card">
     <h3 class="gh">The most legacy points earned in a single year</h3>
     <p class="sub">Every player's points from one calendar year, split by source with the same colors as the first chart. Top 20 player-years; hover or tap a segment for the count and points.</p>
-    <p class="callout"><b>Knight's 2026 is the greatest single year ever</b>, at 2.51 points. His BLG teammates Viper, ON and Bin are next at about 2.0, with MaRin's 2015 (2.00) and Faker's 2016 (1.96) the best years from any other roster.</p>
+    <p class="callout"><b>Knight's 2026 is the greatest single year ever</b>, at 2.65 points. His BLG teammates Viper, ON, Bin and Xun are next at about 2.1, with MaRin's 2015 (2.00) and Faker's 2016 (1.96) the best years from any other roster.</p>
     <div class="cfilters" data-f="bestyear"><select class="dash-select" data-fk="role" aria-label="Role"><option value="">All roles</option><option>Top</option><option>Jungle</option><option>Mid</option><option>Bot</option><option>Support</option></select><select class="dash-select" data-fk="side" aria-label="Region"><option value="">All regions</option><option value="East">East (LCK, LPL)</option><option value="West">West (LEC, LCS)</option><option>LCK</option><option>LPL</option><option>LEC</option><option>LCS</option></select></div>
     <div class="chartbox dash-skeleton" data-draw="chartbestyear" style="min-height: 506px"></div>
     </div>
@@ -471,7 +464,7 @@
     <h3 class="gh">Godslayers: The hardest Worlds title runs, measured by greatness overcome</h3>
     <p class="sub">Each champion, scored by the average greatness of the opponents it beat at Worlds (their career legacy points per year).</p>
     <details class="more"><summary>Details</summary><p>Every Worlds champion, scored by the average strength of the opponents they beat. A lineup's strength is the sum of its five players' career legacy points per year played. Careers are counted in full, including years after that Worlds, so this measures how great the opponents turned out to be; early titles score low partly because those careers had fewer awards to earn. Teams from outside the four major leagues count as 0. Every opponent each champion defeated in the main event, groups or Swiss included (play-ins left out), weighted by the number of games won against them: the score is the average strength of the lineups they beat. Beating a team 3–1 in a series counts three times; a single group-stage win counts once. Games won inside a series the champion lost don't count (only one case: BLG's 1–2 Swiss loss to TES in 2026). Each segment is one opponent's share of that average. Because it's an average, longer or shorter formats don't inflate the score. Hover or tap a segment for the games won and the lineup.</p></details>
-    <p class="callout"><b>BLG's 2026 title had the toughest opposition on average</b> (1.98 per game), ahead of T1 in 2024 (1.80) and DRX in 2022 (1.67).</p>
+    <p class="callout"><b>BLG's 2026 title had the toughest opposition on average</b> (1.94 per game), ahead of T1 in 2024 (1.76) and DRX in 2022 (1.65).</p>
     <ul class="legend" data-draw="runsall-legend"></ul>
     <div class="chartbox dash-skeleton" data-draw="chartrunsall" style="min-height: 390px"></div>
     </div>
@@ -516,12 +509,6 @@
       <label class="knob"><span class="kl">A year's 1st-team All-Pros</span><input type="number" data-knob="ap1" value="0.25" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 1st-team All-Pro in every split of a year; one split earns its share. Default 1/4</span></label>
       <label class="knob"><span class="kl">A year's 2nd-team All-Pros</span><input type="number" data-knob="ap2" value="0.125" min="0" step="0.01" inputmode="decimal"><span class="kh">Earned by a player who makes 2nd-team All-Pro in every split of a year; one split earns its share. Default 1/8</span></label>
     </div>
-    <div class="regionknob">
-      <div class="rk-head"><span class="kl">Region strength</span><span class="rk-val" data-draw="custom-region-label"></span></div>
-      <input type="range" data-knob="e" min="0" max="1" step="0.05" value="0.5" aria-label="Region strength weighting">
-      <div class="rk-scale"><span>Ignored</span><span>Default (√)</span><span>Weighted heavily (no √)</span></div>
-      <p class="note" data-draw="custom-region-note"></p>
-    </div>
     <div class="knob-actions"><button type="button" class="btn" id="custom-reset">Reset to defaults</button><span class="note" data-draw="custom-summary"></span></div>
 
     <div class="gsub" id="custom-top-card">
@@ -556,7 +543,7 @@
     <h2 class="section-title">Appendix</h2>
     <h3 id="weights-card">Region strength by year</h3>
     <p class="sub">How much each league's domestic and international results counted each year.</p>
-    <details class="more"><summary>Details</summary><p>The weight each league's domestic titles, MVPs and All-Pro picks get that year. The multiplier is √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league given the two end-of-year Elo ratings. 1.00 is the top-rated league. The international multiplier is the underdog refund applied to that year's international results (finishes and MVPs), set by the league's domestic multiplier the year before: 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. See the methodology below for how the ratings are built.</p></details>
+    <details class="more"><summary>Details</summary><p>The weight each league's domestic titles, MVPs and All-Pro picks get that year. The multiplier is min(1, 2 × P), where P is the league's chance of beating that year's top-rated league given the two end-of-year Elo ratings. 1.00 is the top-rated league. The international multiplier is the underdog refund applied to that year's international results (finishes and MVPs), set by the league's domestic multiplier the year before: 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. See the methodology below for how the ratings are built.</p></details>
     <div class="tablewrap">
       <table class="strength" aria-label="Region strength weights by year">
         <thead>
@@ -592,15 +579,15 @@
       <li>Season MVP (every year a league named one): 1/2 divided by the number of MVPs named in that league that year. The MVP doesn't also get that split's 1st-team All-Pro points; when a league names one MVP for the whole year (the LEC in 2023–24), that MVP gets no 1st-team points in any split that year. For the LPL in 2014–16, which named no split awards, its year-end awards stand in: the year's MVP, and the best player at each role as that year's 1st-team All-Pro.</li>
       <li>All-Pro (every year a league named teams): 1st team is 1/4 divided by the number of All-Pro votes that year; 2nd team is 1/8 on the same basis.</li>
       <li>Years without those awards: real MVPs and All-Pro teams are counted wherever a league named them, and stand-ins fill only the gaps. Where a league named no season MVP that year (the LPL and LEC in 2013), each title's five winners share that title's MVP value (1/2 divided by the number of titles) as "award credit". Where it named no All-Pro teams (the LCK before 2020, the LPL in 2013, the LEC and LCS before 2015), each title's winners count as that split's 1st-team All-Pro (1/4 divided by the number of titles), except the split's MVP, and each domestic final's runner-up counts as 2nd team (1/8 divided by the number of titles). All of these are weighted by region strength.</li>
-      <li>Region strength: domestic titles, MVPs and All-Pro picks are multiplied by a league's weight for that year, 1 for the strongest league and lower for the rest. Weight = √(min(1, 2 × P)), where P is the league's chance of beating that year's top-rated league. Ratings are a region Elo over every game at Worlds (including play-ins), MSI and First Stand, 2013–2026: 2,058 games between teams from different regions, with minor regions rated too. K = 24 per game; each new year every rating moves 25% back toward the average; each league's end-of-year rating is used.</li>
-      <li>Underdog refund: international results (finishes and MVPs) earn back what the region-strength discount took off a league's domestic ceiling the year before. They're multiplied by 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. The domestic ceiling is 5/6 a year (every title plus every season MVP, or its stand-in); the international ceiling is Worlds and its Finals MVP, plus MSI and its MVP from 2015 (not 2020), plus First Stand and its MVP from 2025. In 2026, for example, the LPL (weight 0.71 in 2025) gets ×1.12; the biggest refund in any league-year is ×1.25. 2013 has no prior year, so its international results get no refund; 2013's discount is refunded in 2014. For example, Caps and G2's three LEC titles in 2026 were valued at 0.25 points rather than 0.33 points due to the LEC's weak international results this year. But, if Caps were to win Worlds and Finals MVP in 2027, he would gain 1.38 points rather than the standard 1.25.</li>
+      <li>Region strength: domestic titles, MVPs and All-Pro picks are multiplied by a league's weight for that year, 1 for the strongest league and lower for the rest. Weight = min(1, 2 × P), where P is the league's chance of beating that year's top-rated league. Ratings are a region Elo over every game at Worlds (including play-ins), MSI and First Stand, 2013–2026: 2,058 games between teams from different regions, with minor regions rated too. K = 24 per game; each new year every rating moves 25% back toward the average; each league's end-of-year rating is used.</li>
+      <li>Underdog refund: international results (finishes and MVPs) earn back what the region-strength discount took off a league's domestic ceiling the year before. They're multiplied by 1 + (domestic ceiling × (1 − last year's weight)) ÷ international ceiling. The domestic ceiling is 5/6 a year (every title plus every season MVP, or its stand-in); the international ceiling is Worlds and its Finals MVP, plus MSI and its MVP from 2015 (not 2020), plus First Stand and its MVP from 2025. In 2026, for example, the LPL (weight 0.51 in 2025) gets ×1.21; the biggest refund in any league-year is ×1.38. 2013 has no prior year, so its international results get no refund; 2013's discount is refunded in 2014. For example, Caps and G2's three LEC titles in 2026 were valued at 0.19 points rather than 0.33 points due to the LEC's weak international results this year. But, if Caps were to win Worlds and Finals MVP in 2027, he would gain 1.48 points rather than the standard 1.25.</li>
       <li>Each title and result goes to the player in each role who played the most games for that team in that event. Primary role is the role a player held most often on those rosters (Xiaohu is counted as mid). Players with only All-Pro or MVP points take their role from Leaguepedia. Data from Leaguepedia.</li>
     </ul>
     </details>
 
     <h3 id="changelog" class="subhead">Changelog</h3>
     <ul class="changelog">
-      <li><span class="when">Dec 8, 2026</span>Added awards that were missing from the data: the LPL's year-end MVPs and best-at-each-role picks for 2014–16, its split MVPs for 2017–18 and 2018 Spring All-Pro team, and two early LCS MVPs (Meteos in 2013 Summer, Bjergsen in 2014 Spring).</li>
+      <li><span class="when">Dec 8, 2026</span>Added awards that were missing from the data: the LPL's year-end MVPs and best-at-each-role picks for 2014–16, its split MVPs for 2017–18 and 2018 Spring All-Pro team, and two early LCS MVPs (Meteos in 2013 Summer, Bjergsen in 2014 Spring). Region strength now weighs domestic results by min(1, 2 × P) rather than its square root, so differences in league strength count for more; build your own rankings no longer has a region strength slider.</li>
       <li><span class="when">Dec 7, 2026</span>Fixed bugs in award credits. Real season MVPs and All-Pro teams now count in every year a league named them, and stand-ins only fill the gaps.</li>
     </ul>
   </section>
